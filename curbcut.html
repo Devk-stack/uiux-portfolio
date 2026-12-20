@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curbcut, an accessibility co-pilot case study</title>
+<meta name="claude:search" content="A product design case study for Curbcut, a concept accessibility co-pilot that checks contrast, labels, alt text and focus order while designers work, annotates designs for engineering handoff, and tracks a team's accessibility debt. Grey and electric blue layout with lime highlights, black pill labels, a desktop monitor, phone and dashboard mock-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#e4e4e2;--g2:#d4d4d1;--bl:#1f3dff;--li:#e4ff4e;--ink:#0d0d10;--mu:#6b6b70;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.08}
+p{margin:0 0 1em;max-width:60ch}a{color:inherit}b,strong{font-weight:600}
+.w{max-width:1260px;margin:0 auto;padding:0 clamp(16px,4vw,60px)}
+.sheet{background:var(--g);border-radius:0;padding:clamp(40px,6vw,90px) 0}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:40px;padding:9px 18px;font-size:15px;margin-bottom:26px}
+.pnl{background:var(--g2);border-radius:48px;position:relative;overflow:hidden}
+.mu{color:var(--mu)}
+.topo{background-color:var(--bl);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13'%3E%3Cpath d='M0 120h240M120 0v240M0 60h240M0 180h240M60 0v240M180 0v240'/%3E%3Ccircle cx='120' cy='120' r='38'/%3E%3Ccircle cx='120' cy='120' r='78'/%3E%3C/g%3E%3C/svg%3E")}
+:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decoration:none;font-size:15px}nav b{margin-right:auto}
+</style>
+<nav><div class="w"><b><a href="index.html#home">Dev Kandala</a></b><a href="index.html#home">All work</a><a href="index.html#about">About</a></div></nav>
+
+<style>
+/* device kit */
+.mon{width:min(980px,100%);margin:0 auto}
+.mon .scrn{background:#111;border-radius:22px;padding:12px;box-shadow:0 60px 90px -50px rgba(0,0,0,.6)}
+.mon .stand{width:22%;height:70px;margin:0 auto;background:linear-gradient(90deg,#bdbdbb,#e6e6e4 50%,#bdbdbb);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.mon .foot{width:34%;height:10px;margin:0 auto;border-radius:6px;background:#c9c9c7}
+.app{background:#f6f6f7;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:52px minmax(0,1fr) 300px;min-height:520px;font:13px/1.4 Outfit,sans-serif;color:#111}
+.app .rail{background:#1c1c20;display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+.app .rail i{width:22px;height:22px;border-radius:6px;background:#3a3a42}.app .rail i.on{background:var(--li)}
+.app .canvas{background:#e9e9ec;display:grid;place-items:center;position:relative;padding:20px}
+.frm{width:250px;background:#fff;border-radius:18px;padding:20px 18px;position:relative;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+.frm .ph{height:110px;border-radius:12px;background:linear-gradient(135deg,#c9d2ff,#ffe0f0)}
+.frm .t1{font-size:20px;font-weight:600;margin:14px 0 4px}
+.frm .t2{color:#b8b8bd;font-size:12px}
+.frm .in{border:1px solid #e3e3e7;border-radius:10px;height:36px;margin-top:10px;padding:9px 10px;color:#c4c4c9;font-size:12px}
+.frm .bt{margin-top:12px;height:40px;border-radius:12px;background:#9fb0ff;color:#fff;display:grid;place-items:center;font-weight:600}
+.frm .x{position:absolute;top:28px;right:26px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px}
+.hl{position:absolute;border:2px solid var(--bl);border-radius:8px;background:rgba(31,61,255,.06)}
+.hl b{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:var(--bl);color:#fff;font-size:11px;display:grid;place-items:center}
+.app .panel{background:#fff;border-left:1px solid #e6e6ea;padding:16px}
+.app .panel h4{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
+.issue{border:1px solid #ececf0;border-radius:14px;padding:10px 12px;margin-top:8px}
+.issue .row{display:flex;gap:8px;align-items:center}
+.issue .n{width:20px;height:20px;border-radius:50%;background:var(--bl);color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.issue small{display:block;color:#6b6b70}
+.fix{display:inline-block;margin-top:8px;background:var(--li);border-radius:20px;padding:5px 11px;font-weight:600;font-size:12px}
+.sw2{display:inline-flex;align-items:center;gap:6px;font-size:12px}.sw2 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.score{display:flex;align-items:center;gap:12px;background:var(--bl);color:#fff;border-radius:14px;padding:12px;margin-top:4px}
+.score b{font-size:28px;font-weight:600;line-height:1}
+.pix{width:300px;aspect-ratio:9/19.5;border-radius:44px;background:#202024;padding:10px;box-shadow:inset 0 0 0 2px #3c3c42,0 50px 80px -44px rgba(0,0,0,.6);flex:none}
+.pix .s{height:100%;border-radius:36px;overflow:hidden;position:relative;font:13px/1.35 Outfit,sans-serif}
+.pix .s::before{content:"";position:absolute;top:14px;left:50%;translate:-50% 0;width:12px;height:12px;border-radius:50%;background:#000;z-index:3}
+@media(max-width:860px){.app{grid-template-columns:1fr}.app .rail{display:none}.app .canvas{min-height:440px}}
+</style>
+
+<header class="sheet">
+<style>
+.cover{min-height:clamp(560px,60vw,760px);padding:50px clamp(20px,4vw,60px) 0;display:flex;flex-direction:column;justify-content:flex-end}
+.cover .logo{position:absolute;top:34px;left:40px;display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600}
+.cover .chips{position:absolute;top:34px;right:40px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cover .chips span{background:#fff;border-radius:30px;padding:7px 14px;font-size:14px}
+.mk{width:40px;height:40px;border-radius:12px;background:var(--bl);display:grid;place-items:center}
+@media(max-width:760px){.cover .chips{display:none}}
+</style>
+<div class="w"><div class="pnl cover">
+<div class="logo"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Curbcut</div>
+<div class="chips"><span>Accessibility</span><span>Design tools</span><span>Handoff</span><span>2026</span></div>
+<div class="mon" id="mon1"></div>
+</div></div>
+</header>
+
+<section class="sheet" style="padding-top:20px">
+<style>
+.req{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:50px;align-items:center}
+.req blockquote{margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:300;line-height:1.22;position:relative;padding-left:40px}
+.req blockquote::before{content:"\201D";position:absolute;left:0;top:-4px;font-size:44px;font-weight:600}
+.who{display:flex;gap:16px;align-items:center;margin:34px 0 0 40px}
+.av{width:72px;height:72px;border-radius:50%;background:var(--bl);color:var(--li);display:grid;place-items:center;font-size:26px;font-weight:600}
+.who small{display:block;color:var(--mu)}
+.photo{border-radius:46px;aspect-ratio:4/4.6;background:#cfcfcc;display:grid;place-items:end start;padding:22px;font-size:14px;color:#4a4a4f}
+@media(max-width:860px){.req{grid-template-columns:1fr}}
+</style>
+<div class="w"><span class="tag">Problem framing</span>
+<div class="req"><div><blockquote>We keep finding <b>accessibility issues after launch, when they cost the most to fix</b> and the designer has already moved on</blockquote>
+<div class="who"><span class="av">A</span><div><b>Ana R.</b><small>Senior product designer · persona quote, a research hypothesis</small></div></div></div>
+<div class="photo">Photo: from your own shoot or a licensed stock image</div></div></div>
+</section>
+
+<section class="sheet" style="background:#fff">
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:start}
+.intro .big{font-size:clamp(26px,3vw,38px);font-weight:300;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:22px}.meta div{color:var(--mu);font-size:15px}.meta span{display:block;margin-top:8px;background:var(--g);border-radius:40px;padding:11px 20px;color:var(--ink);font-size:16px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+</style>
+<div class="w intro"><p class="big"><b>Curbcut is an accessibility co-pilot for product designers.</b> It checks contrast, labels, alt text and focus order while you design, writes the accessibility spec for engineering, and shows a team its accessibility debt.</p>
+<div class="meta"><div>Product<span>Curbcut</span></div><div>Category<span>Design-tool plugin + web</span></div><div>My role<span>Solo: research, UX, UI</span></div><div>Type<span>Self-initiated concept</span></div><div>Year<span>2026</span></div></div></div>
+</section>
+
+<section class="sheet">
+<style>
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.lg .bluebox{border-radius:48px;min-height:360px;display:grid;place-items:center;color:#fff}
+.lg .bluebox b{font-size:clamp(44px,5vw,72px);font-weight:600;letter-spacing:-.03em;display:flex;align-items:center;gap:14px}
+.lg .side{border-radius:48px;background:var(--g2);display:grid;place-items:center}
+.cap{text-align:center;max-width:52ch;margin:40px auto 0;font-size:19px}
+@media(max-width:860px){.lg{grid-template-columns:1fr}.lg .side{min-height:200px}}
+</style>
+<div class="w"><div class="lg"><div class="side"><span class="mk" style="width:120px;height:120px;border-radius:34px"><svg width="72" height="72" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="bluebox topo"><b>Curbcut</b></div>
+<div class="side" style="background:var(--li)"><span style="font-size:clamp(40px,5vw,64px);font-weight:600;letter-spacing:-.03em">4.5:1</span></div></div>
+<div style="text-align:center;margin-top:40px"><span class="tag" style="margin:0">Logo</span></div>
+<p class="cap">The mark is a curb cut: a ramp cut into a kerb for wheelchairs that ended up helping everyone with a stroller, suitcase or bike. Good accessibility design works the same way.</p></div>
+</section>
+
+<section class="sheet" style="background:#fff">
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.st{background:var(--g);border-radius:36px;padding:28px 26px 30px}
+.st b{display:block;font-size:clamp(44px,4.8vw,68px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.st p{margin-top:14px;color:#3f3f44}
+.st.blue{background:var(--bl);color:#fff}.st.blue p{color:#dfe3ff}
+.st.lime{background:var(--li)}
+.h2{font-size:clamp(40px,6vw,84px);margin-bottom:36px}
+.h2 b{font-weight:600}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+</style>
+<div class="w"><span class="tag">The bottleneck</span>
+<h2 class="h2">The web is getting <b>more complex faster</b> than it is getting more accessible</h2>
+<div class="stats"><div class="st blue"><b>95.9%</b><p>of the top million home pages have detectable WCAG 2 failures.</p></div><div class="st"><b>56.1</b><p>errors per page on average, up 10.1% in a year.</p></div><div class="st lime"><b>83.9%</b><p>of home pages have low-contrast text.</p></div><div class="st"><b>96%</b><p>of all detected errors come from the same six types.</p></div></div>
+<p class="mu" style="font-size:14px;margin-top:18px">Source: WebAIM Million 2026 (February 2026 scan of the top 1,000,000 home pages), via WebAIM and published summaries.</p></div>
+</section>
+
+<section class="sheet">
+<style>
+.six{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.six ul{list-style:none;padding:0;margin:0}
+.six li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border-radius:24px;padding:16px 20px;margin-bottom:10px}
+.six li span{border-radius:20px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.six .big{font-size:clamp(34px,4vw,56px);font-weight:300;line-height:1.1}
+@media(max-width:860px){.six{grid-template-columns:1fr}}
+</style>
+<div class="w six"><div><span class="tag">Insight</span><p class="big">Five of the six most common failures are <b>decided in the design file</b>, long before anyone writes code.</p><p class="mu" style="margin-top:20px">Colour pairs, icon-only buttons, images and form fields are drawn by designers. When the design doesn't specify a contrast-safe token, a label or alt text, engineering guesses, and QA finds out last.</p></div>
+<ul><li>Low-contrast text<span style="background:var(--li)">Design</span></li><li>Missing alt text on images<span style="background:var(--li)">Design</span></li><li>Missing form input labels<span style="background:var(--li)">Design</span></li><li>Empty links<span style="background:var(--li)">Design</span></li><li>Empty buttons (icon-only)<span style="background:var(--li)">Design</span></li><li>Missing document language<span style="background:var(--g)">Code</span></li></ul></div>
+</section>
+
+<section class="sheet" style="background:#fff">
+<style>
+.per{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pc{background:var(--g);border-radius:44px;padding:clamp(24px,3.5vw,44px)}
+.pc .row{display:flex;gap:16px;align-items:center}
+.pc h3{font-size:32px;font-weight:400}
+.pc ul{list-style:none;padding:0;margin:22px 0 0}.pc li{padding:12px 0;border-top:1px solid #cfcfcc}
+.pc .k{font-size:14px;color:var(--mu);margin-top:18px}
+@media(max-width:860px){.per{grid-template-columns:1fr}}
+</style>
+<div class="w"><span class="tag">Who it's for</span>
+<div class="per"><div class="pc"><div class="row"><span class="av">A</span><div><h3>Ana, product designer</h3><span class="mu">Ships features at a large consumer tech company</span></div></div>
+<div class="k">Pains</div><ul><li>Accessibility review happens at the end, if at all</li><li>Checks contrast pair by pair with a separate tool</li><li>Redlines don't say what a screen reader should hear</li></ul>
+<div class="k">Needs</div><ul><li>Problems flagged while she designs, with a fix</li><li>An accessibility spec that writes itself</li></ul></div>
+<div class="pc" style="background:var(--bl);color:#fff"><div class="row"><span class="av" style="background:var(--li);color:var(--ink)">L</span><div><h3>Leo, front-end engineer</h3><span style="color:#dfe3ff">Builds what Ana hands off</span></div></div>
+<div class="k" style="color:#dfe3ff">Pains</div><ul><li style="border-color:#4b63ff">Guesses labels and alt text for icon buttons and images</li><li style="border-color:#4b63ff">Gets accessibility bugs from QA a week before launch</li><li style="border-color:#4b63ff">Can't tell which colour tokens are safe</li></ul>
+<div class="k" style="color:#dfe3ff">Needs</div><ul><li style="border-color:#4b63ff">Labels, roles and focus order in the handoff</li><li style="border-color:#4b63ff">Design-system tokens that are safe by default</li></ul></div></div>
+<p class="mu" style="font-size:14px;margin-top:16px">Proto-personas, research hypotheses to test with designers and engineers.</p></div>
+</section>
+
+<section class="sheet">
+<style>
+.jr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.jr>div{background:#fff;border-radius:26px;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.jr b{font-size:20px;font-weight:500}.jr p{font-size:14px;color:#55555a;margin:8px 0 0}
+.jr>.hot{background:var(--bl);color:#fff}.jr .hot p{color:#dfe3ff}
+.jr>.now{background:var(--li)}
+.cost{display:flex;gap:4px;margin-top:10px}.cost i{flex:1;height:8px;border-radius:4px;background:#d4d4d1}.cost i.f{background:currentColor}.jr>.hot .cost i{background:rgba(255,255,255,.28)}.jr>.hot .cost i.f{background:#e4ff4e}
+@media(max-width:860px){.jr{grid-template-columns:1fr 1fr}}
+</style>
+<div class="w"><span class="tag">Today's journey</span><h2 class="h2">Accessibility shows up <b>at the end</b></h2>
+<div class="jr">
+<div class="now"><div><b>Design</b><p>Colours, icons, images chosen. No checks. Curbcut works here.</p></div><div class="cost"><i class="f"></i><i></i><i></i><i></i><i></i></div></div>
+<div><div><b>Review</b><p>Critique focuses on layout and flow.</p></div><div class="cost"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+<div><div><b>Handoff</b><p>Redlines show spacing, not what a screen reader says.</p></div><div class="cost"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div>
+<div><div><b>Build</b><p>Engineers guess labels and alt text.</p></div><div class="cost"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+<div class="hot"><div><b>QA</b><p>Accessibility bugs found days before launch.</p></div><div class="cost"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+<div class="hot"><div><b>Launch</b><p>Users hit barriers; fixes compete with new work.</p></div><div class="cost"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div></div>
+<p class="mu" style="font-size:14px;margin-top:14px">Bars show the relative effort to fix an issue found at each stage: the later it's found, the more rework.</p></div>
+</section>
+
+<style>
+.feat{padding:clamp(56px,8vw,110px) 0}
+.ftitle{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.ftitle h2{font-size:clamp(44px,7vw,96px)}.ftitle h2 b{font-weight:600}
+.ftitle p{max-width:44ch;margin:0}
+</style>
+<section class="feat" style="background:#fff"><div class="w"><div class="ftitle"><div><span class="tag">Feature 1</span><h2>Check <b>as you design</b></h2></div><p>Curbcut runs inside the design tool. Each problem is pinned on the canvas and comes with a one-click fix that uses your design system's tokens.</p></div>
+<div class="pnl" style="padding:50px clamp(12px,3vw,50px) 30px"><div class="mon" id="mon2"></div></div></div></section>
+
+<section class="feat sheet"><div class="w"><div class="ftitle"><div><span class="tag">Feature 2</span><h2>A spec that <b>writes itself</b></h2></div><p>At handoff, Curbcut adds what redlines leave out: the label a screen reader reads, each element's role, focus order and alt text, all reviewable by the designer.</p></div>
+<div style="display:flex;gap:30px;justify-content:center;align-items:flex-end;flex-wrap:wrap" id="phones"></div></div></section>
+
+<section class="feat" style="background:#fff"><div class="w"><div class="ftitle"><div><span class="tag">Feature 3</span><h2>See the <b>debt</b></h2></div><p>A team view of accessibility debt by product area, and the design-system tokens causing it, so one token fix can clear hundreds of issues.</p></div>
+<div class="pnl topo" style="padding:50px clamp(12px,3vw,50px)" id="dash"></div></div></section>
+
+<section class="sheet">
+<style>
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.met div{border-radius:36px;padding:30px;min-height:240px;background:#fff}
+.met h3{font-size:26px;font-weight:500;margin:6px 0 10px}
+.met small{color:var(--mu);font-size:15px}
+.vt{width:100%;border-collapse:collapse;font-size:16px;margin-top:50px}
+.vt th,.vt td{text-align:left;padding:16px 14px 16px 0;border-bottom:1px solid #cfcfcc;vertical-align:top}.vt th{color:var(--mu);font-weight:500}
+@media(max-width:860px){.met{grid-template-columns:1fr}}
+@media(max-width:600px){.vt,.vt tbody{display:block}.vt thead{display:none}.vt tr{display:grid;padding:10px 0;border-bottom:1px solid #cfcfcc}.vt td{border:0;padding:2px 0}}
+</style>
+<div class="w"><span class="tag">Success metrics</span><h2 class="h2">How I'd know it <b>worked</b></h2>
+<div class="met"><div style="background:var(--bl);color:#fff"><small style="color:#dfe3ff">North star</small><h3>% of designs handed off with zero design-time accessibility failures</h3>Moves the fix to the cheapest stage.</div>
+<div style="background:var(--li)"><small>HEART: adoption and task success</small><h3>Weekly active designers; % of flagged issues fixed in the file</h3>Targets to set after a pilot baseline.</div>
+<div><small>Guardrails</small><h3>No slowdown in design time; false-positive rate under control</h3>Measured by time-on-task and "dismiss" reasons.</div></div>
+<table class="vt"><thead><tr><th>Question</th><th>Method</th><th>Success looks like</th></tr></thead><tbody>
+<tr><td>Do designers want checks while they design, or at review?</td><td>Interviews with 8 product designers and 4 engineers</td><td>A clear majority want in-flow checks, with reasons</td></tr>
+<tr><td>Are the fixes trusted?</td><td>Moderated test: designers fix a seeded file with Curbcut</td><td>Most suggested fixes accepted without edits</td></tr>
+<tr><td>Does the spec reduce guesswork?</td><td>Engineers build one screen from a Curbcut spec vs a normal one</td><td>Fewer accessibility bugs found by an automated audit afterwards</td></tr>
+<tr><td>Is Curbcut itself accessible?</td><td>Test with screen-reader and keyboard-only users</td><td>All core tasks completed without a mouse</td></tr></tbody></table></div>
+</section>
+
+<section class="sheet" style="background:#fff">
+<style>
+.sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sg div{border-radius:30px;height:170px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.ty{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:14px}
+.ty>div{background:var(--g);border-radius:36px;padding:34px}
+.ty ul{list-style:none;padding:0;margin:0}.ty li{padding:10px 0;border-top:1px solid #cfcfcc}
+@media(max-width:860px){.sg{grid-template-columns:repeat(3,minmax(0,1fr))}.ty{grid-template-columns:1fr}}
+</style>
+<div class="w"><span class="tag">Design system</span>
+<div class="sg"><div style="background:#1f3dff;color:#fff"><b>Signal blue</b>#1F3DFF</div><div style="background:#e4ff4e"><b>Fix lime</b>#E4FF4E</div><div style="background:#e4e4e2"><b>Canvas grey</b>#E4E4E2</div><div style="background:#0d0d10;color:#fff"><b>Ink</b>#0D0D10</div><div style="background:#fff;border:1px solid #ddd"><b>Paper</b>#FFFFFF</div></div>
+<div class="ty"><div><div style="font-size:clamp(110px,13vw,180px);font-weight:300;line-height:.9">Aa</div><p style="margin-top:16px">Outfit · Light 300 for display, with <b>Semibold 600</b> for the words that matter in a sentence.</p></div>
+<div><h3 style="font-size:26px;font-weight:500;margin-bottom:12px">The tool follows its own rules</h3><ul><li>Text on blue and on lime passes WCAG AA contrast</li><li>Every issue is shown with a number and words, never colour alone</li><li>Full keyboard support in the plugin panel</li><li>Fix suggestions explain the rule in plain language</li></ul></div></div></div>
+</section>
+
+<section class="sheet"><div class="w"><h2 style="font-size:32px;font-weight:400;margin-bottom:14px">Sources</h2>
+<ol class="mu" style="font-size:15px;padding-left:20px"><li><a href="https://webaim.org/projects/million/">WebAIM, The WebAIM Million</a> (2026 edition, February 2026 scan)</li><li><a href="https://www.digitalapplied.com/blog/web-accessibility-statistics-2026-wcag-lawsuit-data">Digital Applied, Web accessibility statistics 2026</a> (summary of the WebAIM 2026 figures)</li><li><a href="https://matthiasott.com/notes/this-still-not-for-everyone">Matthias Ott, This, still not for everyone</a> (the same six error types, 96% of failures)</li></ol>
+<p class="mu" style="font-size:14px">Self-initiated concept. All people, screens and data in the product are made-up samples.</p>
+<p style="margin-top:40px"><a href="index.html#home" style="font-size:clamp(28px,4vw,48px);text-decoration:none">← All work</a></p></div></section>
+
+<script>
+{
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+const frame=(pins)=>`<div class="frm"><div class="ph"></div><span class="x" aria-hidden="true">✕</span><div class="t1">Create account</div><div class="t2">Join 2M people planning smarter trips</div><div class="in">Email</div><div class="in">Password</div><div class="bt">Sign up</div>${pins?`<span class="hl" style="top:20px;left:20px;right:20px;height:110px"><b>3</b></span><span class="hl" style="top:22px;right:20px;width:36px;height:36px;border-radius:50%"><b>1</b></span><span class="hl" style="top:168px;left:14px;right:14px;height:22px"><b>2</b></span><span class="hl" style="top:198px;left:14px;right:14px;height:92px"><b>4</b></span>`:''}</div>`;
+const panel=`<div class="panel"><h4><span class="mk" style="width:24px;height:24px;border-radius:7px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span>Curbcut</h4><small style="color:#6b6b70">Sign-up screen · 4 issues</small>
+<div class="score"><b>62</b><div>Accessibility score<br><small style="color:#dfe3ff">4 fixes to reach 100</small></div></div>
+<div class="issue"><div class="row"><span class="n">1</span><b>Icon button has no label</b></div><small>Screen readers will say "button".</small><span class="fix">Add label "Close"</span></div>
+<div class="issue"><div class="row"><span class="n">2</span><b>Low contrast: 1.9:1</b></div><small>Needs 4.5:1. <span class="sw2"><i style="background:#b8b8bd"></i>grey-300 → <i style="background:#5c5c63"></i>grey-600 (6.4:1)</span></small><span class="fix">Swap token</span></div>
+<div class="issue"><div class="row"><span class="n">3</span><b>Image needs alt text or "decorative"</b></div><span class="fix">Mark decorative</span></div>
+<div class="issue"><div class="row"><span class="n">4</span><b>Inputs use placeholder as label</b></div><span class="fix">Add visible labels</span></div></div>`;
+const app=pins=>`<div class="app"><div class="rail"><i class="on"></i><i></i><i></i><i></i></div><div class="canvas">${frame(pins)}</div>${panel}</div>`;
+const mon=h=>`<div class="mon"><div class="scrn">${h}</div><div class="stand"></div><div class="foot"></div></div>`;
+put('mon1',mon(app(true)).replace('<div class="mon">','<div class="mon" style="margin-bottom:-2px">'));
+put('mon2',mon(app(true)));
+const ann=`<div class="pix"><div class="s" style="background:#fff;padding:46px 16px 16px">
+<div style="height:120px;border-radius:14px;background:linear-gradient(135deg,#c9d2ff,#ffe0f0);position:relative"><span style="position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center">✕</span></div>
+<div style="font-size:20px;font-weight:600;margin:12px 0 2px">Create account</div><div style="font-size:12px;color:#5c5c63">Join 2M people planning smarter trips</div>
+<div style="font-size:12px;margin-top:10px;font-weight:600">Email</div><div style="border:1px solid #c9c9cf;border-radius:10px;height:34px;margin-top:4px"></div>
+<div style="font-size:12px;margin-top:8px;font-weight:600">Password</div><div style="border:1px solid #c9c9cf;border-radius:10px;height:34px;margin-top:4px"></div>
+<div style="margin-top:12px;height:40px;border-radius:12px;background:#1f3dff;color:#fff;display:grid;place-items:center;font-weight:600">Sign up</div>
+${[[50,240,'1'],[176,240,'2'],[214,240,'3'],[272,240,'4'],[336,240,'5']].map(([t,l,n])=>`<span style="position:absolute;top:${t}px;left:${l}px;width:22px;height:22px;border-radius:50%;background:#e4ff4e;border:2px solid #0d0d10;font-size:11px;font-weight:700;display:grid;place-items:center">${n}</span>`).join('')}
+</div></div>`;
+const spec=`<div class="pix"><div class="s topo" style="color:#fff;padding:46px 16px 16px"><div style="font-size:22px;font-weight:600">Handoff spec</div><div style="font-size:12px;color:#dfe3ff;margin-bottom:10px">Sign-up · reviewed by Ana</div>
+${[['1','Close','Button','"Close sign-up"'],['2','Title','Heading 1','"Create account"'],['3','Email','Text field','Label: "Email"'],['4','Password','Secure field','Label: "Password"'],['5','Sign up','Button','"Sign up"']].map(([n,a,b,c])=>`<div style="background:rgba(255,255,255,.12);border-radius:14px;padding:9px 11px;margin-top:6px;display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#e4ff4e;color:#0d0d10;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none">${n}</span><div><b>${a}</b> · ${b}<div style="font-size:11.5px;color:#dfe3ff">Reads ${c}</div></div></div>`).join('')}
+<div style="background:#e4ff4e;color:#0d0d10;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12px"><b>Image:</b> marked decorative, hidden from screen readers</div></div></div>`;
+put('phones',ann+spec);
+put('dash',`<div style="background:#fff;border-radius:22px;padding:22px;max-width:1000px;margin:0 auto;font:13px/1.4 Outfit,sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div style="font-size:26px;font-weight:500">Accessibility debt</div><div style="color:#6b6b70">All product areas · sample data</div></div><div style="display:flex;gap:6px"><span style="background:#0d0d10;color:#fff;border-radius:20px;padding:6px 12px">This quarter</span><span style="background:#e4e4e2;border-radius:20px;padding:6px 12px">Last quarter</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0">${[['Open issues','412','#e4e4e2'],['Fixed in design','68%','#e4ff4e'],['Caused by 3 tokens','57%','#1f3dff']].map(([a,b,c])=>`<div style="background:${c};${c=='#1f3dff'?'color:#fff;':''}border-radius:18px;padding:14px"><div style="opacity:.75">${a}</div><div style="font-size:30px;font-weight:500">${b}</div></div>`).join('')}</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px">
+<div><b>Open issues by area</b>${[['Checkout',128],['Onboarding',96],['Search',84],['Profile',62],['Settings',42]].map(([a,v])=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:10px;align-items:center;margin-top:9px"><span>${a}</span><i style="display:block;height:12px;border-radius:8px;background:#1f3dff;width:${v/128*100}%"></i><b>${v}</b></div>`).join('')}</div>
+<div><b>Tokens causing the most issues</b>${[['text/grey-300','1.9:1 on white',141],['icon/ghost','no label default',58],['link/muted','2.8:1',36]].map(([a,b,c])=>`<div style="border:1px solid #ececf0;border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px"><div><b>${a}</b><div style="color:#6b6b70">${b}</div></div><span style="background:#e4ff4e;border-radius:16px;padding:4px 10px;font-weight:600;align-self:center">${c}</span></div>`).join('')}</div></div></div>`);
+}
+</script>
+</body>
+</html>

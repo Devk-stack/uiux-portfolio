@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev Kandala, product and UX design</title>
+<meta name="claude:search" content="A product design and UX portfolio in a Behance showcase style: soft grey panels, tilted phone mock-ups, pastel cards and very large light headlines. Three case studies, GridPath for grid interconnection queues, ClearAuth for healthcare prior authorization and Pulse for PMO status reporting, each with sourced research, personas, journey, screens and a style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=Doto:wght@600;800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f6f5;--panel:#e9e9e8;--ink:#1d1d1f;--mute:#77777a;--y:#f4f36d;--b:#c3d7dc;--l:#d9d5f3;--m:#cfe9dc;--p:#f5d3c4;--line:#dcdcdb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.02;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.w{max-width:1260px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mute{color:var(--mute)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(246,246,245,.92);backdrop-filter:blur(10px)}
+nav .w{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap}
+nav .me{font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
+nav a.t{text-decoration:none;font-size:15px;padding:9px 16px;border-radius:40px}
+nav a.t:hover,nav a.t[aria-current]{background:var(--panel)}
+@media(max-width:640px){nav .me{width:100%;margin-top:10px}nav a.t{padding:8px 12px;font-size:14px}}
+</style>
+<nav><div class="w"><a class="me" href="#home">Dev Kandala</a><a class="t" href="baseline.html">Baseline</a><a class="t" href="#gridpath">GridPath</a><a class="t" href="#clearauth">ClearAuth</a><a class="t" href="#pulse">Pulse</a><a class="t" href="#about">About</a></div></nav>
+
+<style>
+/* device + panel kit */
+.pnl{background:var(--panel);border-radius:44px;position:relative;overflow:hidden}
+.ph{width:290px;aspect-ratio:9/19.3;border-radius:50px;background:#1b1b1d;padding:9px;box-shadow:inset 0 0 0 2px #4a4a4d,inset 0 0 0 4px #111,0 50px 80px -40px rgba(0,0,0,.55);flex:none}
+.scr{height:100%;border-radius:42px;background:#f1f2f2;overflow:hidden;position:relative;padding:52px 16px 16px;font:14px/1.35 Urbanist,sans-serif;color:#1d1d1f}
+.scr::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:92px;height:27px;border-radius:20px;background:#0c0c0d}
+.sb{position:absolute;top:15px;left:28px;right:24px;display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.tilt{transform:perspective(1600px) rotateX(14deg) rotateY(-16deg) rotateZ(14deg)}
+.tilt2{transform:perspective(1600px) rotateX(10deg) rotateY(18deg) rotateZ(-10deg)}
+.ic{width:40px;height:40px;border-radius:50%;background:#e3e5e5;display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ic.k{background:#1d1d1f;color:#fff}.ic.y{background:var(--y)}
+.row{display:flex;gap:8px;align-items:center}
+.hi{font-size:27px;font-weight:300;line-height:1.05;margin:14px 0 12px}
+.chips{display:flex;gap:6px;overflow:hidden;margin:10px 0}
+.chip{border-radius:30px;padding:8px 14px;background:#e3e5e5;font-size:13px;white-space:nowrap}
+.chip.on{background:#1d1d1f;color:#fff}
+.cd{border-radius:24px;padding:14px;margin-top:8px;position:relative}
+.cd .big{font-size:30px;font-weight:300;line-height:1}
+.cd small{display:block;color:#5e5e62;font-size:12px}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:16px;height:6px;border-radius:4px;background:#d0d2d2}.dots i.f{background:#1d1d1f}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;padding:11px 16px;font-weight:600;font-size:13px;background:#1d1d1f;color:#fff}
+.btn.y{background:var(--y);color:#1d1d1f}.btn.o{background:none;border:1px solid #1d1d1f;color:#1d1d1f}
+.stripes{display:flex;gap:4px;align-items:flex-end;height:90px}.stripes i{flex:1;border-radius:6px}
+.hatch{background:repeating-linear-gradient(-60deg,#fff 0 3px,#d6d6d6 3px 5px)}
+.float{position:absolute;border-radius:26px;padding:16px 18px;box-shadow:0 30px 50px -30px rgba(0,0,0,.35);font:14px/1.3 Urbanist,sans-serif}
+.float .big{font-size:28px;font-weight:300}
+@media(max-width:760px){.float{display:none}}
+/* laptop */
+.lap{width:min(860px,100%);margin:0 auto}
+.lap .lid{background:#1b1b1d;border-radius:22px 22px 0 0;padding:14px 14px 10px}
+.lap .base{height:16px;background:linear-gradient(#cfcfcf,#a9a9a9);border-radius:0 0 18px 18px;width:108%;margin-left:-4%}
+.dsk{color:#1d1d1f;background:#f1f2f2;border-radius:10px;overflow:hidden;font:13px/1.4 Urbanist,sans-serif;display:grid;grid-template-columns:170px minmax(0,1fr);min-height:420px}
+.dsk aside{background:#fff;padding:18px 12px}.dsk aside b{display:block;font-size:17px;margin:0 6px 16px}
+.dsk aside span{display:block;padding:9px 12px;border-radius:20px;margin:2px 0;color:#5e5e62}.dsk aside span.on{background:#1d1d1f;color:#fff}
+.dsk main{padding:18px 20px}
+.dsk table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.dsk td,.dsk th{padding:9px 10px;text-align:left}.dsk th{font-weight:500;color:#77777a;font-size:12px}
+.dsk td{background:#fff}.dsk td:first-child{border-radius:16px 0 0 16px}.dsk td:last-child{border-radius:0 16px 16px 0}
+.tag{border-radius:20px;padding:4px 10px;font-size:12px;white-space:nowrap}
+@media(max-width:700px){.dsk{grid-template-columns:1fr}.dsk aside{display:none}.dsk .hd{display:none}}
+</style>
+
+<main id="home" class="view">
+<style>
+.hero{padding-block:40px 20px}
+.hero h1{font-size:clamp(54px,10vw,150px)}
+.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:26px;align-items:flex-end}
+.hero .sub p{font-size:clamp(18px,1.8vw,22px);margin:0;max-width:40ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{background:var(--panel);border-radius:40px;padding:10px 18px;font-size:15px}
+.stage{height:clamp(420px,52vw,640px);margin-top:34px;display:flex;justify-content:center;align-items:center;gap:clamp(-120px,-6vw,-30px)}
+.stage .ph{margin:0 -40px}
+@media(max-width:760px){.stage .ph:nth-child(1),.stage .ph:nth-child(3){display:none}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:60px 0 30px}
+.tile{text-decoration:none}
+.tile .pnl{height:440px;display:grid;place-items:center}
+.tile .ph{transform:scale(.82) perspective(1600px) rotateX(12deg) rotateZ(10deg);transition:transform .4s}
+.tile:hover .ph{transform:scale(.86) perspective(1600px) rotateX(8deg) rotateZ(6deg)}
+.tile h3{font-size:30px;margin:18px 4px 4px}.tile p{margin:0 4px;color:var(--mute)}
+@media(max-width:900px){.tiles{grid-template-columns:1fr}}
+.sech{font-size:clamp(44px,7vw,96px);padding-top:40px}
+</style>
+<section class="w hero">
+<h1>Dev Kandala</h1>
+<div class="sub"><p>Product designer and UX researcher with a PMO and operations background. I design for the places where work piles up.</p>
+<div class="pills"><span>Product design</span><span>UI/UX design</span><span>UX research</span><span>PMO consulting</span></div></div>
+<div class="pnl stage" id="heroStage"></div>
+</section>
+<section class="w">
+<h2 class="sech">Case studies</h2>
+<p class="mute" style="margin-top:14px">Self-initiated concepts, 2026. Each one starts from a documented industry bottleneck and published data.</p>
+<div class="tiles" id="tiles"></div>
+</section>
+</main>
+
+<style>
+/* case study modules */
+.cs section{padding:28px 0}
+.cover{height:clamp(480px,62vw,780px);display:flex;align-items:center;justify-content:center;gap:0}
+.cover .mark{position:absolute;top:34px;left:38px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px}
+.cover .ph{margin:0 -30px}
+@media(max-width:760px){.cover .ph:nth-child(3){display:none}.cover .ph,.show .ph{scale:.8}.ring{display:none}.cover .mark{top:22px;left:24px}}
+.logo{width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.quote{padding:70px 0 40px}
+.quote blockquote{margin:0;font-size:clamp(32px,4.6vw,62px);font-weight:300;line-height:1.1;max-width:22ch;position:relative;padding-left:clamp(0px,5vw,70px)}
+.quote blockquote::before{content:"\201D";position:absolute;left:0;top:-.1em;font-size:1.4em;font-weight:600;display:var(--q,block)}
+.who{display:flex;gap:14px;align-items:center;margin:28px 0 0 clamp(0px,5vw,70px)}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:18px}
+.who small{display:block;color:var(--mute)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:end;padding:50px 0}
+.meta{display:flex;flex-wrap:wrap;gap:24px}.meta div{font-size:15px;color:var(--mute)}.meta span{display:block;margin-top:8px;background:var(--panel);border-radius:40px;padding:12px 20px;color:var(--ink);font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two .pnl{min-height:420px;display:grid;place-items:center}
+.appicon{width:200px;height:200px;border-radius:48px;background:#fff;display:grid;place-items:center;position:relative;box-shadow:0 30px 60px -40px rgba(0,0,0,.4)}
+.appicon .badge{position:absolute;top:-16px;right:-16px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:300}
+.wordmark{font-size:clamp(56px,8vw,110px);font-weight:300}
+.title{font-size:clamp(48px,7.5vw,104px);padding:60px 0 50px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ring{width:54px;height:54px;border-radius:50%;border:8px solid #dcdcdc;border-top-color:var(--ink);flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat{border-left:2px solid;padding:0 0 60px 18px;position:relative}
+.stat::before{content:"";position:absolute;left:-6px;top:-2px;width:10px;height:10px;border-radius:50%;background:inherit;border:2px solid currentColor;background:var(--bg)}
+.stat b{display:block;font-size:clamp(44px,5vw,66px);font-weight:300;line-height:1;color:var(--ink)}
+.stat p{color:#55555a;margin-top:12px;font-size:16px}
+.bigbars{display:flex;gap:6px;height:220px;align-items:flex-end;margin-top:30px}
+.bigbars i{flex:1;border-radius:30px}
+.barlab{display:grid;gap:12px;margin-top:22px;overflow-wrap:anywhere;font-size:15px}
+.barlab div b{display:block;font-size:clamp(34px,4vw,50px);font-weight:300;line-height:1}
+.ps{position:relative;height:clamp(300px,36vw,440px);margin:20px 0}
+.ps svg{position:absolute;inset:0;width:100%;height:100%}
+.ps .l,.ps .r{position:absolute;top:0;max-width:34ch}.ps .r{right:0;text-align:right}
+.ps h3{font-size:clamp(34px,4vw,52px);margin-bottom:12px}
+.personas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pers{background:var(--panel);border-radius:44px;padding:clamp(24px,3.5vw,44px)}
+.pers h3{font-size:34px;margin:18px 0 4px}
+.pers ul{padding:0;margin:20px 0 0;list-style:none}.pers li{padding:12px 0;border-top:1px solid #d5d5d4}
+.pers q{display:block;font-size:22px;font-weight:300;margin-top:22px;quotes:"\201C" "\201D"}
+.flow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.node{border-radius:40px;padding:16px 24px;font-size:17px;position:relative}
+.node small{display:block;font-size:13px;color:#55555a}
+.arrow{width:30px;height:2px;background:var(--ink);position:relative}.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--ink)}
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:20px 0 40px}
+.prin div{font-size:clamp(24px,2.4vw,32px);font-weight:300;line-height:1.15;position:relative;padding-left:26px}
+.prin div::before{content:"\201D";position:absolute;left:0;top:-4px;font-weight:600}
+.prin small{display:block;font-size:16px;color:#55555a;margin-top:14px;line-height:1.5}
+.show{min-height:clamp(560px,64vw,800px);display:flex;align-items:center;justify-content:center}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:24px 4px 10px}
+.cap h3{font-size:clamp(28px,3vw,40px)}
+.cap p{color:#55555a;margin:0}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sw div{border-radius:30px;height:180px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-top:16px}
+.type .pnl{padding:40px;min-height:300px}
+.type .aa{font-size:clamp(120px,14vw,200px);font-weight:300;line-height:.9}
+.comp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+table.val{width:100%;border-collapse:collapse;font-size:16px}
+table.val td,table.val th{padding:16px 12px 16px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.val th{font-weight:500;color:var(--mute)}
+ol.src{color:var(--mute);font-size:15px;padding-left:20px}
+.nextc{display:flex;justify-content:space-between;gap:20px;padding:40px 0 70px;flex-wrap:wrap}
+.nextc a{font-size:clamp(28px,4vw,48px);font-weight:300;text-decoration:none}
+.nextc a:hover{text-decoration:underline}
+@media(max-width:860px){.intro,.two,.personas,.prin,.cap,.type{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.ps .l,.ps .r{position:static;text-align:left;max-width:none;margin-bottom:16px}.ps{height:auto}.ps svg{display:none}}
+@media(max-width:600px){table.val,table.val tbody{display:block}table.val thead{display:none}table.val tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}table.val td{border:0;padding:3px 0}}
+</style>
+
+<style>
+/* ===== per-case-study identities ===== */
+.cs{color:var(--ink);background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.cs .stat p,.cs .cap p,.cs .prin small,.cs .node small,.cs .pers li,.cs .barlab span{color:var(--mute)}
+.cs .cover .ghostT{display:none}.cs table.val{word-break:break-word;table-layout:fixed}
+
+/* GridPath: control room */
+#gridpath{--bg:#0b1622;--ink:#e8f0f6;--mute:#8ea4b8;--panel:#11233a;--line:#22384f;font-family:"Space Grotesk",sans-serif}
+#gridpath .pnl{border-radius:14px;background:var(--panel) linear-gradient(rgba(76,201,240,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(76,201,240,.07) 1px,transparent 1px) 0 0/32px 32px;border:1px solid var(--line)}
+#gridpath h1,#gridpath h2,#gridpath h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.035em}
+#gridpath .title{font-size:clamp(44px,6vw,82px)}
+#gridpath .ring{border:0;width:18px;height:18px;border-radius:3px;background:#c6f432;box-shadow:0 0 24px #c6f432}
+#gridpath .stat b,#gridpath .barlab b,#gridpath .figs strong{font-family:"JetBrains Mono",monospace;font-weight:600;letter-spacing:-.04em}
+#gridpath .stat{border-left-width:1px}#gridpath .stat::before{background:var(--bg)}
+#gridpath .stat b{color:#c6f432;font-size:clamp(34px,3.8vw,54px)}
+#gridpath .quote blockquote{font-weight:500}
+#gridpath .who .av{color:#0b1622}
+#gridpath .meta span{background:transparent;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:14px}
+#gridpath .pers{background:var(--panel);border:1px solid var(--line);border-radius:14px}#gridpath .pers li{border-color:var(--line)}
+#gridpath .pers .av{color:#0b1622}
+#gridpath .node{border-radius:8px;color:#0b1622;font-family:"JetBrains Mono",monospace;font-size:15px}
+#gridpath .node[style*="var(--panel)"]{color:var(--ink);border:1px solid var(--line)}
+#gridpath .arrow{background:#4cc9f0}#gridpath .arrow::after{border-left-color:#4cc9f0}
+#gridpath .prin div::before{color:#c6f432}
+#gridpath table.val td,#gridpath table.val th{border-color:var(--line)}
+#gridpath .sw div{border-radius:8px}#gridpath .type .aa{font-family:"Space Grotesk";font-weight:600}
+#gridpath .nextc a,#gridpath a{color:var(--ink)}
+#gridpath .appicon{background:#0b1622;border:1px solid var(--line)}
+#gridpath .cover{justify-content:flex-end;padding-right:4%}
+#gridpath .cover .ghostT{display:block;position:absolute;left:5%;top:50%;translate:0 -50%;max-width:42%;z-index:2}
+#gridpath .ghostT b{display:block;font-size:clamp(40px,5.4vw,78px);line-height:1;letter-spacing:-.04em;font-weight:600}
+#gridpath .ghostT span{display:block;margin-top:16px;color:var(--mute);font-family:"JetBrains Mono";font-size:14px}
+#gridpath .scr,#gridpath .float,#gridpath .dsk{font-family:"Space Grotesk",sans-serif}
+#gridpath .float{color:#0b1622}
+#gridpath .two .pnl:nth-child(2){background:#0f2a3f}
+
+/* ClearAuth: clinical editorial */
+#clearauth{--bg:#fbfaf6;--ink:#0f3b45;--mute:#5d757b;--panel:#e4f1ec;--line:#d3e1dc;font-family:"DM Sans",sans-serif}
+#clearauth h1,#clearauth h2,#clearauth h3,#clearauth .quote blockquote,#clearauth .wordmark,#clearauth .stat b,#clearauth .barlab b,#clearauth .prin div,#clearauth .pers q,#clearauth .type .aa{font-family:"Fraunces",serif;font-weight:300;letter-spacing:-.02em}
+#clearauth .pnl{border-radius:56px}
+#clearauth .title{justify-content:center;text-align:center;font-size:clamp(46px,7vw,96px);font-style:italic}
+#clearauth .ring{display:none}
+#clearauth .quote{text-align:center}#clearauth .quote blockquote{margin:0 auto;padding:0;font-style:italic}#clearauth .quote blockquote::before{display:none}
+#clearauth .who{justify-content:center;margin-left:0}
+#clearauth .stats{grid-template-columns:1fr 1fr;gap:0}
+#clearauth .stat{border-left:0;border-top:1px solid var(--line);padding:30px 30px 40px 0}#clearauth .stat::before{display:none}
+#clearauth .stat b{font-size:clamp(64px,8vw,110px);color:#0f3b45}
+#clearauth .cover{flex-direction:column;justify-content:flex-start;padding-top:60px;gap:28px}
+#clearauth .cover .ghostT{display:block;text-align:center;z-index:2}
+#clearauth .ghostT b{display:block;font-family:"Fraunces";font-weight:300;font-style:italic;font-size:clamp(44px,6vw,84px);line-height:1}
+#clearauth .ghostT span{display:block;margin-top:10px;color:var(--mute)}
+#clearauth .cover>.ph:nth-child(5){display:none}
+#clearauth .cover .ph{transform:none;margin-bottom:-160px}
+#clearauth .cover .mark{left:50%;translate:-50% 0}
+#clearauth .meta span{background:#fff;border:1px solid var(--line)}
+#clearauth .pers{background:#fff;border:1px solid var(--line);border-radius:40px}
+#clearauth .pers q{font-style:italic;font-size:26px}
+#clearauth .node{border-radius:60px;background:#fff!important;border:1px solid var(--line)}
+#clearauth .node[style*="#ff9d8f"],#clearauth .node[style*="#cdebe3"]{border-width:2px;border-color:#ff6b5b}
+#clearauth .prin div{font-style:italic}#clearauth .prin div::before{color:#ff6b5b}
+#clearauth .sw div{border-radius:999px 999px 28px 28px}
+#clearauth .scr,#clearauth .float,#clearauth .dsk{font-family:"DM Sans",sans-serif}
+#clearauth .two .pnl:nth-child(2){background:#ffe3de}
+
+/* Pulse: Swiss report */
+#pulse{--bg:#f2efe8;--ink:#111;--mute:#55524c;--panel:#fff;--line:#111;font-family:"Archivo",sans-serif}
+#pulse h1,#pulse h2,#pulse h3,#pulse .wordmark,#pulse .quote blockquote,#pulse .stat b,#pulse .barlab b,#pulse .prin div,#pulse .type .aa{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:800;letter-spacing:-.01em}
+#pulse .pnl{border-radius:0;border:2px solid #111}
+#pulse .title{font-size:clamp(56px,10vw,150px);line-height:.88;border-top:6px solid #111;padding-top:24px;align-items:flex-start}
+#pulse .ring{border:0;border-radius:0;width:46px;height:46px;background:#ff5a1f}
+#pulse .quote blockquote{font-size:clamp(40px,6vw,86px);line-height:.95;max-width:16ch;padding-left:0}#pulse .quote blockquote::before{display:none}
+#pulse .who{margin-left:0}#pulse .av{border-radius:0}
+#pulse .stats{gap:0;border:2px solid #111}
+#pulse .stat{border-left:0;border-right:2px solid #111;padding:24px 20px 40px}#pulse .stat:last-child{border-right:0}#pulse .stat::before{display:none}
+#pulse .stat b{font-size:clamp(56px,6.5vw,96px)}
+#pulse .stat:first-child{background:#ff5a1f}#pulse .stat:first-child p{color:#111}
+#pulse .bigbars i{border-radius:0}
+#pulse .meta span{border-radius:0;background:#fff;border:2px solid #111}
+#pulse .pers{border-radius:0;background:#fff;border:2px solid #111}#pulse .pers .av{border-radius:0}#pulse .pers li{border-color:#111}
+#pulse .node{border-radius:0;border:2px solid #111}
+#pulse .arrow{height:4px}
+#pulse .prin{gap:0;border:2px solid #111}#pulse .prin div{padding:28px;border-right:2px solid #111}#pulse .prin div:last-child{border-right:0}#pulse .prin div::before{display:none}
+#pulse table.val td,#pulse table.val th{border-color:#111}
+#pulse .sw div{border-radius:0;border:2px solid #111}
+#pulse .cover{justify-content:flex-end;padding-right:6%;background:#fff}
+#pulse .cover .ghostT{display:block;position:absolute;left:0;top:0;bottom:0;width:48%;background:#ff5a1f;padding:clamp(24px,4vw,54px);z-index:1;display:flex;flex-direction:column;justify-content:flex-end;border-right:2px solid #111}
+#pulse .ghostT b{font-family:"Archivo";font-stretch:70%;font-weight:900;font-size:clamp(90px,15vw,220px);line-height:.85}
+#pulse .ghostT span{font-size:clamp(18px,1.8vw,24px);max-width:22ch;margin-top:14px;font-weight:600}
+#pulse .cover .mark{z-index:2}
+
+#pulse .scr,#pulse .float,#pulse .dsk{font-family:"Archivo",sans-serif}
+#pulse .float{border-radius:0;border:2px solid #111;box-shadow:8px 8px 0 #111}
+#pulse .two .pnl:nth-child(2){background:#ff5a1f}#pulse .two .pnl:nth-child(2) .mute{color:#111}
+#pulse .appicon{border-radius:0;border:2px solid #111;box-shadow:10px 10px 0 #111}
+@media(max-width:760px){#gridpath .cover .ghostT,#pulse .cover .ghostT{position:static;max-width:none;width:auto;translate:none;padding:24px}#gridpath .cover,#pulse .cover{flex-direction:column;height:auto;padding:70px 0 0;align-items:stretch}#gridpath .cover .ph,#pulse .cover .ph{align-self:center}#clearauth .stats{grid-template-columns:1fr}#pulse .prin div{border-right:0;border-bottom:2px solid #111}#pulse .stat{border-right:0;border-bottom:2px solid #111}}
+</style>
+
+<style>
+/* Nothing-style phone (GridPath) */
+.ph.nphone{border-radius:42px;padding:6px;background:linear-gradient(145deg,#e6e9ec,#b9bec3);box-shadow:inset 0 0 0 1px #8f969c,0 50px 80px -40px rgba(0,0,0,.6)}
+.ph.nphone .scr{border-radius:37px;padding-top:46px}
+.ph.nphone .scr::before{width:13px;height:13px;border-radius:50%;top:16px;background:#050607;box-shadow:0 0 0 2px #1b1f22}
+.ph.nphone .sb{font-family:"Doto",monospace;font-weight:800;font-size:14px;top:13px;left:22px;right:22px;letter-spacing:.02em}
+/* Surface Duo-style dual screen (Pulse) */
+.duo{display:flex;align-items:stretch;gap:0;flex:none;filter:drop-shadow(0 50px 50px rgba(0,0,0,.28))}
+.duo .half{width:310px;aspect-ratio:3/4.1;background:#e9eaea;border:1px solid #c9cbcc;padding:30px 9px 30px;position:relative}
+.duo .half:first-child{border-radius:12px 0 0 12px;border-right:0}.duo .half:last-child{border-radius:0 12px 12px 0;border-left:0}
+.duo .half.solo{width:380px;border-radius:12px 4px 4px 12px;border:1px solid #c9cbcc}.duo .half.solo .ds>.in{zoom:1}
+.duo .half::before{content:"";position:absolute;top:12px;left:50%;translate:-50% 0;width:8px;height:8px;border-radius:50%;background:#7d8184}
+.duo .half:last-child::before{display:none}.duo .half.solo::before{display:block}
+.duo .hinge{width:10px;background:linear-gradient(90deg,#b8babb,#f2f3f3 40%,#a9abac)}
+.duo .ds{height:100%;background:#f1f2f2;overflow:hidden;position:relative}
+.duo .ds>.in{zoom:.86;padding:14px 16px;font:14px/1.35 Archivo,sans-serif;color:#111}
+.duo .ds .sb{position:static;display:flex;justify-content:space-between;font-weight:600;font-size:12px;margin-bottom:4px}
+.cover .duo .half{width:240px}.tiltd{transform:perspective(1800px) rotateX(12deg) rotateY(-12deg) rotateZ(6deg)}
+@media(max-width:760px){.duo .half{width:150px}.duo .ds>.in{zoom:.52}.duo .half.solo{width:260px}.duo .half.solo .ds>.in{zoom:.75}}
+</style>
+<article id="gridpath" class="view cs w"></article>
+<article id="clearauth" class="view cs w"></article>
+<article id="pulse" class="view cs w"></article>
+
+<article id="about" class="view w">
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:50px 0}
+.ab h1{font-size:clamp(48px,7vw,96px)}
+.xp{list-style:none;padding:0;margin:0}.xp li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.xp b{display:block;font-weight:600}.xp span{color:var(--mute)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0}
+.sk div{background:var(--panel);border-radius:34px;padding:26px}.sk h3{font-size:24px;margin-bottom:12px}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.sk{grid-template-columns:1fr 1fr}.xp li{grid-template-columns:1fr;gap:2px}}
+</style>
+<div class="ab"><h1>From the operations side, into design</h1>
+<div><p style="font-size:20px">Before I designed screens, I was the person filling them in: project schedules, cost files, forecasts and status decks. My case studies start with the work behind the screen.</p>
+<p class="mute">I measure the bottleneck first, map the journey as it really runs (spreadsheets and email included), design the smallest set of screens that removes the worst step, and define how I'll know it worked. I'm a self-taught coder (Python, SQL), so I can work closely with engineers.</p></div></div>
+<div class="sk">
+<div><h3>Design tools</h3>Figma, Miro, Canva, Adobe Illustrator</div>
+<div><h3>UX and research</h3>Journey mapping, proto-personas, secondary research, usability test planning, requirements, UAT</div>
+<div><h3>Product and PMO</h3>Roadmaps, launch plans, KPI design, earned value, stakeholder management, CAPM</div>
+<div><h3>Data</h3>Python (pandas), SQL, R, Power BI, Advanced Excel (VBA), Primavera P6, MS Project, Smartsheet</div>
+</div>
+<ul class="xp">
+<li><div><b>2026</b><span>Jan–May</span></div><div><b>Teaching Assistant, University of Texas at Arlington</b>Operations Research and Quality Systems Engineering: 140 students; 10 students on academic probation came off probation.</div></li>
+<li><div><b>2024</b><span>Jun–Aug</span></div><div><b>PMO Intern, EDP Renewables North America</b>Schedules and earned-value reports, interconnection and permitting tracking, monthly budget-against-plan review, cost data cleaning in Python and SQL.</div></li>
+<li><div><b>2023</b><span>Jan–Jun</span></div><div><b>Associate Project Manager, BRDG Group</b>Valuation and due diligence support; supported negotiations.</div></li>
+<li><div><b>2020–2022</b></div><div><b>Associate, Accenture Strategy</b>Forecasting and commercial analytics for a $120M+ oncology portfolio; launch timelines, KPI dashboards and scorecards; led UAT for an Excel-to-web migration; automation saved about 20 team hours a week; promoted within three years.</div></li>
+<li><div><b>Education</b></div><div><b>M.Sc. Industrial Engineering and Management, UT Arlington (2026, distinction)</b>B.Tech Mechanical Engineering, JNTU Hyderabad (2020, distinction). CAPM (PMI). Member, UTA men's soccer team.</div></li>
+</ul>
+</article>
+
+<style>
+footer{background:var(--ink);color:#f6f6f5;border-radius:44px 44px 0 0;margin-top:40px}
+footer .w{padding-block:60px 40px}
+footer h2{font-size:clamp(44px,7vw,96px)}
+footer .row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+footer .row2 a,footer .row2 span{border:1px solid #555;border-radius:40px;padding:12px 22px;text-decoration:none;color:#f6f6f5}
+footer .row2 a:hover{background:#f6f6f5;color:var(--ink)}
+</style>
+<footer><div class="w"><h2>Let's work on your bottleneck</h2>
+<div class="row2"><span>devnathkandala10@gmail.com</span><a href="https://www.linkedin.com/in/devnath-kandala">LinkedIn</a><a href="https://github.com/Devk-stack">GitHub</a><span>Dallas, Texas · open to relocation</span></div></div></footer>
+
+<script>
+{
+const sv=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const I={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),up:sv('<path d="M7 17L17 7M9 7h8v8"/>'),back:sv('<path d="M15 6l-6 6 6 6"/>'),more:sv('<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>'),check:sv('<path d="M5 12l4 4 10-10"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),clock:sv('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),bolt:sv('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'),doc:sv('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'),pulse:sv('<path d="M3 12h4l2-6 4 12 2-6h6"/>')};
+const ic=(k,c='')=>`<span class="ic ${c}">${I[k]}</span>`;
+const av=(t,bg)=>`<span class="ic" style="background:${bg};font-weight:600;font-size:13px">${t}</span>`;
+const top=(l,r)=>`<div class="row">${l}<span style="flex:1"></span>${r}</div>`;
+const phone=(inner,cls='',st='')=>`<div class="ph ${cls}" style="${st}"><div class="scr"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner}</div></div>`;
+const dots=n=>`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
+const Y='#f4f36d',B='#c3d7dc',L='#d9d5f3',M='#cfe9dc',P='#f5d3c4',W='#fff';
+
+const S={
+g1:phone(`${top(av('MR',B),ic('search')+ic('bell'))}<div class="hi">Hello<br>Maya</div>
+<div class="cd" style="background:${Y}"><small>Decision due</small><div class="big">9 days</div><div style="margin-top:6px">Mesquite Flats Solar · 250 MW</div><span class="ic k" style="position:absolute;top:12px;right:12px">${I.up}</span></div>
+<div class="chips"><span class="chip on">All</span><span class="chip">ERCOT</span><span class="chip">MISO</span><span class="chip">SPP</span></div>
+<div class="cd" style="background:${W}"><b>Cedar Bend Storage</b><small>MISO · 200 MW · results in 21 days</small>${dots(2)}</div>
+<div class="cd" style="background:${B}"><b>Ridgeline Wind</b><small>SPP · 300 MW · agreement stage</small>${dots(4)}</div>`),
+g2:phone(`${top(ic('back'),ic('more'))}<div class="hi">Study<br>results</div>
+<div class="cd" style="background:${B}"><small>Network upgrade cost</small>
+<div style="margin:10px 0 4px;font-size:12px">Last estimate</div><div style="height:12px;width:57%;background:#fff;border-radius:8px"></div><div style="font-size:20px;font-weight:300">$8.1M</div>
+<div style="margin:8px 0 4px;font-size:12px">Study result</div><div style="height:12px;width:100%;background:#1d1d1f;border-radius:8px"></div><div style="font-size:20px;font-weight:300">$14.2M <small style="display:inline">+75%</small></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cd" style="background:${W}"><small>Proceed</small><div style="font-size:19px;font-weight:300">$5.0M</div><small>security due</small></div><div class="cd hatch"><small>Withdraw</small><div style="font-size:19px;font-weight:300">$1.3M</div><small>forfeited</small></div></div>
+<div class="btn y" style="width:100%;margin-top:10px">Send for approval</div>`),
+g3:phone(`${top(av('MR',B),ic('plus','y'))}<div class="hi">Your<br>queue</div>
+<div class="chips"><span class="chip on">Capacity</span><span class="chip">Security</span><span class="chip">Studies</span></div>
+<div class="cd" style="background:${W}"><small>GW by stage</small><div class="stripes" style="margin-top:12px">${[[.9,B],[1.6,Y],[.7,'#1d1d1f'],[.5,L],[.4,B]].map(([v,c])=>`<i style="height:${v/1.6*100}%;background:${c}"></i>`).join('')}</div><div class="row" style="justify-content:space-between;font-size:10px;color:#77777a;margin-top:6px"><span>Req.</span><span>Study</span><span>Result</span><span>Fac.</span><span>IA</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cd" style="background:${Y}"><small>In queue</small><div class="big" style="font-size:24px">4.1 GW</div></div><div class="cd" style="background:${L}"><small>Posted</small><div class="big" style="font-size:24px">$38.6M</div></div></div>`),
+c1:phone(`${top(av('TM',M),ic('search')+ic('bell'))}<div class="hi">Good morning,<br>Tasha</div>
+<div class="cd" style="background:${L}"><small>Past payer deadline</small><div class="big">2</div><div style="margin-top:4px">requests to escalate today</div><span class="ic k" style="position:absolute;top:12px;right:12px">${I.up}</span></div>
+<div class="chips"><span class="chip on">All</span><span class="chip">Need info</span><span class="chip">Waiting</span></div>
+${[['C. Alvarez','Specialty infusion','+6 h over',P],['J. Okafor','MRI lumbar spine','Need info',Y],['L. Chen','Oral oncology drug','41 h left',M]].map(([n,s,t,c])=>`<div class="cd row" style="background:#fff;padding:12px 14px"><div style="flex:1"><b>${n}</b><small style="display:block;color:#5e5e62">${s}</small></div><span class="tag" style="background:${c}">${t}</span></div>`).join('')}`),
+c2:phone(`${top(ic('back'),ic('more'))}<div class="hi">MRI lumbar<br>spine</div>
+<div class="cd row" style="background:${M}"><div style="width:58px;height:58px;border-radius:50%;background:conic-gradient(#1d1d1f 80%,#fff 0);display:grid;place-items:center"><span style="width:44px;height:44px;border-radius:50%;background:${M};display:grid;place-items:center;font-weight:600">4/5</span></div><div><b>Found in chart</b><small>Plan C rules, today</small></div></div>
+${['Diagnosis code','6 weeks of therapy','Pain score history'].map(t=>`<div class="row" style="padding:8px 4px;border-bottom:1px solid #dedede">${ic('check')}<span>${t}</span></div>`).join('')}
+<div class="cd" style="background:${L}"><b>Prior imaging note</b><small>X-ray report missing. The plan will send the request back.</small></div>
+<div class="btn" style="width:100%;margin-top:10px">Request x-ray report</div>`),
+c3:phone(`${top(av('C',P),ic('more'))}<div class="hi">Your<br>request</div><small style="color:#77777a">Riverside Specialty Clinic</small>
+<div style="margin-top:14px">${[['Sent to your plan','Dec 14',1],['Plan is reviewing','Decision due by Dec 17',2],['Decision','We\u2019ll text you',0]].map(([t,s,k])=>`<div class="row" style="align-items:flex-start;gap:12px;padding:8px 0"><span style="width:26px;height:26px;border-radius:50%;flex:none;margin-top:2px;background:${k==1?'#1d1d1f':k==2?Y:'#dedede'};border:${k==2?'6px solid #1d1d1f':'0'}"></span><div><b>${t}</b><small style="display:block;color:#5e5e62">${s}</small></div></div>`).join('')}</div>
+<div class="cd" style="background:${M}"><b>Your plan asked for one more record.</b><small>We sent it today. No action needed from you.</small></div>`),
+p1:phone(`${top(av('PS',L),ic('bell'))}<div class="hi">Draft<br>ready</div>
+<div class="cd" style="background:${Y}"><small>Schedule (SPI)</small><div class="big">0.88</div><small>was 0.97 · amber by PMO rule</small><span class="ic k" style="position:absolute;top:12px;right:12px">${I.pulse}</span></div>
+<div style="margin:12px 2px 6px;font-weight:600">What caused the slip?</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip on">Supplier delay</span><span class="chip">Scope change</span><span class="chip">Data is wrong</span></div>
+<div class="cd" style="background:#fff"><small>Auto-filled</small>Budget on plan · permit received · 3 milestones done</div>
+<div class="btn" style="width:100%;margin-top:10px">Review and send</div>`),
+p2:phone(`${top(av('DK',Y),ic('search'))}<div class="hi">3 decisions<br>need you</div>
+${[['Expedite transformer','$42K · else 9-day slip becomes 21',L,'Decide'],['Add analyst to ERP cutover','Go-live Mar 1 at risk',W,'Decide'],['Accept 2 new reports','No date impact yet',W,'Later']].map(([t,s,c,b])=>`<div class="cd" style="background:${c}"><b>${t}</b><small>${s}</small><div style="margin-top:10px"><span class="btn ${b=='Later'?'o':''}" style="padding:7px 14px">${b}</span></div></div>`).join('')}`),
+p3:phone(`${top(av('DK',Y),ic('more'))}<div class="hi">Portfolio<br>pulse</div>
+<div class="cd" style="background:#fff"><small>12 projects this week</small><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px">${'gggggyggpgyg'.split('').map(k=>`<i style="aspect-ratio:1;border-radius:50%;background:${k=='g'?M:k=='y'?Y:P}"></i>`).join('')}</div></div>
+<div class="cd" style="background:${L}"><small>Changed since last week</small><div style="margin-top:6px">Substation Ph. 2: green → amber</div><div>Warehouse WMS: amber → green</div><div>ERP cutover: new high risk</div></div>`)
+};
+const lap=inner=>`<div class="lap"><div class="lid">${inner}</div><div class="base"></div></div>`;
+const D={
+gridpath:lap(`<div class="dsk"><aside><b>GridPath</b><span class="on">Portfolio</span><span>Decisions due</span><span>Studies</span><span>Deposits</span><span>Reports</span></aside><main><div style="font-size:28px;font-weight:300">Queue portfolio</div><div class="mute" style="font-size:12px">Updated from 4 grid operator portals today, 7:02 am</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0">${[['Decisions ≤30 days','3',Y],['In queue','4.1 GW',W],['Security posted','$38.6M',W],['Studies running','11',B]].map(([a,b,c])=>`<div style="background:${c};border-radius:18px;padding:12px"><small style="color:#5e5e62">${a}</small><div style="font-size:24px;font-weight:300">${b}</div></div>`).join('')}</div>
+<table><tr><th>Project</th><th class="hd">Grid</th><th>MW</th><th class="hd">Stage</th><th>Next deadline</th><th class="hd">At risk</th></tr>${[['Mesquite Flats Solar','ERCOT',250,3,'Decide · 9 days',Y,'$4.2M'],['Cedar Bend Storage','MISO',200,2,'Results · 21 days',B,'$2.0M'],['Ridgeline Wind','SPP',300,4,'Agreement · 27 days',L,'$6.5M'],['Harlan Creek Solar','PJM',150,1,'On track',M,'$1.1M']].map(r=>`<tr><td><b>${r[0]}</b></td><td class="hd">${r[1]}</td><td>${r[2]}</td><td class="hd">${dots(r[3])}</td><td><span class="tag" style="background:${r[5]}">${r[4]}</span></td><td class="hd">${r[6]}</td></tr>`).join('')}</table></main></div>`),
+clearauth:lap(`<div class="dsk"><aside><b>ClearAuth</b><span class="on">Worklist</span><span>New request</span><span>Appeals</span><span>Payer rules</span><span>Reports</span></aside><main><div style="font-size:28px;font-weight:300">Worklist</div><div class="mute" style="font-size:12px">Ordered by time left on each plan's decision clock</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0">${[['Need info from us','4',Y],['Waiting on plan','23',W],['Past plan deadline','2',P],['Approved this week','31',M]].map(([a,b,c])=>`<div style="background:${c};border-radius:18px;padding:12px"><small style="color:#5e5e62">${a}</small><div style="font-size:24px;font-weight:300">${b}</div></div>`).join('')}</div>
+<table><tr><th>Patient</th><th>Service</th><th class="hd">Plan</th><th>Status</th><th>Clock</th></tr>${[['C. Alvarez','Specialty infusion','Plan A (MA)','Past deadline',P,'+6 h · urgent'],['J. Okafor','MRI lumbar spine','Plan C (Medicaid)','Need info',Y,'2 d left'],['L. Chen','Oral oncology drug','Plan A (MA)','Waiting on plan',L,'41 h left'],['R. Patel','Physical therapy','Plan B','Approved',M,'n/a']].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="hd">${r[2]}</td><td><span class="tag" style="background:${r[4]}">${r[3]}</span></td><td>${r[5]}</td></tr>`).join('')}</table></main></div>`),
+pulse:lap(`<div class="dsk"><aside><b>Pulse</b><span class="on">This week's draft</span><span>Portfolio</span><span>Risks</span><span>Decisions</span><span>Data sources</span></aside><main><div style="font-size:28px;font-weight:300">Substation upgrade, Phase 2</div><div class="mute" style="font-size:12px">Draft built from the schedule, cost ledger and risk log · Thu 6:00 am</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0">${[['Schedule (SPI)','0.88',Y],['Cost (CPI)','1.02',W],['Milestones','3 of 4',W],['High risks','2',L]].map(([a,b,c])=>`<div style="background:${c};border-radius:18px;padding:12px"><small style="color:#5e5e62">${a}</small><div style="font-size:24px;font-weight:300">${b}</div></div>`).join('')}</div>
+<div style="background:#fff;border-radius:18px;padding:14px;margin-bottom:8px"><span class="tag" style="background:${Y}">Overall: amber</span> <small style="color:#77777a">set by your PMO's rule: SPI below 0.90</small><div style="margin-top:8px">Schedule slipped 9 days: transformer delivery moved from Jan 14 to Jan 23.</div><div style="margin-top:8px"><span class="btn" style="padding:7px 14px">Add cause and recovery plan</span></div></div>
+<div style="background:${M};border-radius:18px;padding:14px">Auto-filled, no action needed: budget on plan · permit received Dec 12 · 3 milestones completed</div></main></div>`)
+};
+
+const logo=(d,bg)=>`<span class="logo" style="background:${bg}"><svg viewBox="0 0 40 40" width="26" height="26"><path d="${d}" stroke="#1d1d1f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const LG={gridpath:'M7 30 L17 18 L23 24 L33 9',clearauth:'M9 21 L17 29 L32 12',pulse:'M5 21 H12 L16 11 L23 31 L27 21 H35'};
+const C={
+gridpath:{tag:['Clear the queue before it clears you.','Grid interconnection tracker · concept · 2026'],fl:['Decisions due in 30 days','3','Opens on the nearest decision, not a list of projects.'],n:'GridPath',a:Y,b:B,ind:'Energy',cat:'Grid queue tracker',s:['g1','g2','g3'],
+ q:['Tell me what is due this month and what it costs us to say no.','Raj','VP of development',B],
+ desc:['GridPath is a queue tracker for renewable developers. It turns scattered grid-operator studies, deadlines and deposits into one view of every project.','It puts the proceed-or-withdraw decision, and the money riding on it, in front of the right person on the day it opens.'],
+ stats:[['2,061 GW','waiting to connect to the US grid at the end of 2025.',Y],['5+ years','median wait from request to operation for projects built in 2025.',B],['13%','of capacity that entered queues 2000–2020 was operating by 2025.',L],['750+ GW','of requests withdrawn in 2025 alone.','#1d1d1f']],
+ statSrc:'Lawrence Berkeley National Laboratory, Queued Up 2026 edition.',
+ bars:[[75,'Withdrawn',L],[13,'Reached operation',Y],[10,'Still waiting',B]],barT:'What happened to capacity that entered the queue, 2000–2020',
+ prob:'Developers track dozens of queue positions across grid operators by hand. Study results land as 200-page PDFs, and decision windows open by email.',
+ sol:'GridPath pulls status in automatically, extracts the cost that matters, and turns each study result into a decision with a date, an owner and both paths priced.',
+ pers:[['Maya','Interconnection manager','MR',B,['30+ queue positions in four grid operators','Checks every portal by hand each week','Reads study PDFs to find one number: upgrade cost'],'I find out a decision window opened when someone forwards me an email.'],['Raj','VP of development','RK',Y,['Owns the go/no-go call and the capital at risk','Gets the picture through slides built the night before','Worries most about money nobody told him was exposed'],'Tell me what is due this month and what it costs us to say no.']],
+ flow:[['Request','deposit + site control',0],['Wait','months of silence',2],['Results','200-page PDF',3],['Decide','short window, money at stake',3],['Agreement','facilities study, IA',1]],
+ prin:[['Deadlines before projects','The board sorts by the next decision date, because that is where the risk lives.'],['Every number shows its source','Each extracted cost links to the page of the study it came from.'],['Recommend, never decide','Both paths get equal weight; land, offtake and strategy stay with people.']],
+ cap:[['Home','Opens on the nearest decision, not a list of projects. Stage dots read the same across ERCOT, MISO, SPP and PJM.'],['Study results','The new upgrade cost is set against the last estimate, and proceed and withdraw are priced side by side.'],['Your queue','Capacity and security posted, by stage, so leadership stops asking for a deck.'],['Portfolio board (desktop)','The team view for the weekly review: every position, its next deadline and the deposit at risk.']],
+ sw:[['Signal yellow',Y],['Grid blue',B],['Study lilac',L],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
+ val:[['Is the deadline the right organising idea?','6–8 interviews with interconnection and development staff','Most rank a missed or late decision as a top-3 risk'],['Can a VP make the call from the results screen?','Moderated usability test, 5 users, timed','Proceed vs withdraw read correctly in under 60 seconds'],['Does it replace the spreadsheet?','Two-week diary study with one team','Master spreadsheet not opened during the study']],
+ src:[['LBNL, Queued Up 2026 edition','https://emp.lbl.gov/queues'],['APPA summary of Queued Up 2026 and FERC 2023 reforms','https://www.publicpower.org/node/30574']],
+ why:'At EDP Renewables I tracked interconnection study milestones and permitting across a development portfolio. These personas come from that work and the published data; they are hypotheses to test in interviews.'},
+clearauth:{tag:['Care shouldn\u2019t wait on paperwork.','Prior authorization workspace · concept · 2026'],fl:['Past the plan\u2019s deadline','2','Overdue plan decisions are ready to escalate.'],n:'ClearAuth',a:M,b:L,ind:'Healthcare',cat:'Prior authorization workspace',s:['c1','c2','c3'],
+ q:['Half my day is finding out what this payer wants this month.','Tasha','Prior authorization coordinator',M],
+ desc:['ClearAuth is a prior authorization workspace for clinic staff. It shows what each health plan needs, fills it from the chart and catches gaps before submission.','It tracks the new federal decision deadlines and keeps patients informed, so nobody has to call to ask.'],
+ stats:[['93%','of physicians say prior authorization delays care.',L],['39','requests per physician, every week.',M],['13 hrs','of physician and staff time per physician, per week.',Y],['82%','say patients have abandoned treatment because of it.','#1d1d1f']],
+ statSrc:'American Medical Association 2024 prior authorization physician survey (1,000 physicians).',
+ bars:[[93,'Delays in care',L],[89,'More burnout',M],[82,'Treatment abandoned',Y],[29,'Serious adverse event','hatch']],barT:'What physicians report prior authorization leads to',
+ prob:'Staff re-type chart data into six payer portals, learn about a missing document only when the request bounces back, and field calls from worried patients.',
+ sol:'ClearAuth builds the request from the chart, checks it against the plan\u2019s rules before sending, and counts down the CMS 72-hour and 7-day decision clocks for every request.',
+ pers:[['Tasha','Prior authorization coordinator','TM',M,['Works across six payer portals, fax and phone','Re-types data that already sits in the chart','Learns a request was incomplete only when it returns'],'Half my day is finding out what this payer wants this month.'],['Carlos','Patient, specialty medication','C',P,['Doesn\u2019t know who is waiting on whom','Calls the clinic, which calls the plan','Thinks about stopping treatment as the wait drags on'],'Nobody can tell me if it\u2019s approved or just lost.']],
+ flow:[['Order','is approval needed?',1],['Gather','re-typing the chart',3],['Submit','portal or fax',2],['Wait','no status, phone calls',3],['Denied','appeal from scratch',3]],
+ prin:[['Separate our work from theirs','"Need info from us" and "waiting on the plan" never share a list.'],['Guide, never block','The checklist warns before submission but clinical urgency can always override it.'],['Minimum detail for patients','Status texts name the request and the dates, never the diagnosis.']],
+ cap:[['Worklist','Requests ordered by time left on the plan\u2019s decision clock, with overdue plans ready to escalate.'],['Request builder','The plan\u2019s rules become a checklist filled from the chart; the one gap is the loudest thing on screen.'],['Patient status','A plain tracker with the date the plan should decide by, replacing the phone call.'],['Clinic worklist (desktop)','The coordinator\u2019s full queue, split by who owes the next step.']],
+ sw:[['Care mint',M],['Calm lilac',L],['Alert peach',P],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
+ val:[['Where does coordinator time really go?','Contextual inquiry: shadow 3–4 coordinators','Time-on-task baseline for gather, submit and follow-up'],['Does the checklist catch real gaps?','Replay 30 past returned requests','Most returned requests would have been flagged first'],['Is the worklist clear at a glance?','5-second test plus usability test, 5 users','Users name the most urgent request and why']],
+ src:[['AMA: It is time to make prior authorization reform a reality (2024 survey)','https://www.ama-assn.org/about/leadership/it-time-make-prior-authorization-reform-reality'],['AJMC: AMA survey highlights growing burden of prior authorization','https://www.ajmc.com/view/ama-survey-highlights-growing-burden-of-prior-authorization-on-physicians-patients'],['CMS: Prior Authorization API and final rule CMS-0057-F','https://www.cms.gov/prior-authorization-api']],
+ why:'From January 2026, Medicare Advantage, Medicaid and CHIP plans must decide within 72 hours (urgent) or 7 days (standard) and give a specific reason for every denial. Personas draw on the AMA data and my Accenture analytics work on a $120M+ oncology portfolio; they are hypotheses to test.'},
+pulse:{tag:['~50%','of project teams build status reports by hand, without real-time KPIs.'],fl:['Metric that moved','SPI 0.88','One question, with likely answers, instead of a blank template.'],n:'Pulse',a:L,b:Y,ind:'Enterprise / PMO',cat:'Status reporting tool',s:['p1','p2','p3'],
+ q:['By the time the report is done, the numbers are a week old.','Priya','Project manager, four projects',L],
+ desc:['Pulse drafts the weekly project status from schedule, cost and risk data, and asks the project manager only about what changed.','Sponsors get one screen of decisions instead of a 30-slide deck.'],
+ stats:[['~50%','lack real-time project KPIs yet spend a day+ a month building reports.',L],['36%','of organisations deliver projects on time.',Y],['44%','are dissatisfied with their PMO\u2019s reporting.',B],['56%','of budget at risk is at risk from poor communication.','#1d1d1f']],
+ statSrc:'Wellingtone State of Project Management 2024 and 2026; PMI Pulse of the Profession (2013).',
+ bars:[[50,'No real-time KPIs',L],[44,'Unhappy with PMO reporting',Y],[36,'Deliver on time',B]],barT:'The state of project reporting',
+ prob:'Project managers copy numbers from tools into spreadsheets and slides every week, choose status colours by feel, and sponsors read it all a week late.',
+ sol:'Pulse connects to the sources, computes status from rules the PMO agreed, asks one question when something moves, and gives sponsors their decisions first.',
+ pers:[['Priya','Project manager','PS',L,['Runs four projects at once','Spends Thursday afternoon filling the status template','Writes the same update three times for three audiences'],'By the time the report is done, the numbers are a week old.'],['Dan','Portfolio sponsor','DK',Y,['Oversees 12 projects, 15 minutes per review','Sees green, green, green, then suddenly red','Searches slides for what needs his decision'],'Just tell me what needs me this week.']],
+ flow:[['Collect','chasing numbers',3],['Judge','colour by feel',2],['Format','template to deck',2],['Review','every project, every week',2],['Act','decisions lost in notes',1]],
+ prin:[['Rules over feelings','Status colours come from agreed thresholds, so amber means the same on every project.'],['Draft, never publish on its own','Automation does the copying; the project manager always signs off.'],['Decisions are the unit','The sponsor view is built around decisions, because that is what a review is for.']],
+ cap:[['Draft ready','The draft is waiting at 6 am. One metric moved, so Pulse asks one question with likely answers.'],['Decisions for the sponsor','Each decision shows the cost of not deciding, in a 15-minute review.'],['Portfolio pulse','Twelve projects at a glance; only the changes are spelled out.'],['Status draft (desktop)','The full draft with its rule shown, so nobody argues about the colour.']],
+ sw:[['Review lilac',L],['Amber yellow',Y],['Steady mint',M],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
+ val:[['How long does reporting take today?','Time study, 5 PMs, two cycles','Baseline hours per report, by step'],['Will PMs trust a drafted status?','PMs review drafts built from their own past data','Most auto-filled lines accepted without edits'],['Does the sponsor view speed up reviews?','A/B a real review: deck vs Pulse','Shorter meeting, every decision recorded']],
+ src:[['Wellingtone, State of Project Management 2024','https://wellingtone.co.uk/wp-content/uploads/2024/02/The-State-of-PM.pdf'],['Wellingtone, State of Project Management 2026 press release','https://pmworldlibrary.net/wp-content/uploads/2026/03/260316-Wellingtone-state-of-PM-2026-press-release.pdf'],['PMI Pulse of the Profession 2013, via summary','https://www.usecarly.com/blog/project-management-statistics/']],
+ why:'I have lived this one: earned-value reports and monthly budget reviews at EDP Renewables, KPI dashboards and scorecards at Accenture, where moving analytics to Python saved about 20 hours a week.'}
+};
+const ORDER=['gridpath','clearauth','pulse'];
+const PAL={gridpath:{'#f4f36d':'#c6f432','#c3d7dc':'#a8e4f7','#d9d5f3':'#b7c0ff','#cfe9dc':'#8ff0c9','#f5d3c4':'#ffb199','#1d1d1f':'#0d1b2a'},
+clearauth:{'#f4f36d':'#ffd9a8','#c3d7dc':'#bfe3dc','#d9d5f3':'#ffd5cf','#cfe9dc':'#cdebe3','#f5d3c4':'#ff9d8f','#1d1d1f':'#0f3b45'},
+pulse:{'#f4f36d':'#ff5a1f','#c3d7dc':'#e4ded2','#d9d5f3':'#ffd2bf','#cfe9dc':'#d6e6c3','#f5d3c4':'#ff8a5c','#1d1d1f':'#111111'}};
+const recol=(id,h)=>{const m=PAL[id];if(id==='gridpath')h=h.replace(/class="ph /g,'class="ph nphone ');return h.replace(/#(f4f36d|c3d7dc|d9d5f3|cfe9dc|f5d3c4|1d1d1f)\b/gi,x=>m[x.toLowerCase()]||x)};
+
+const painDots=n=>`<span style="display:inline-flex;gap:3px;margin-left:8px">${[1,2,3].map(i=>`<i style="width:7px;height:7px;border-radius:50%;background:${i<=n?'#1d1d1f':'#c9c9c9'}"></i>`).join('')}</span>`;
+
+const inner=h=>h.replace(/^<div class="ph[^>]*><div class="scr"><div class="sb">.*?<\/div>/,'').replace(/<\/div><\/div>$/,'');
+const duo=(a,b,cls='')=>`<div class="duo ${cls}"><div class="half"><div class="ds"><div class="in"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner(S[a])}</div></div></div><i class="hinge"></i><div class="half"><div class="ds"><div class="in"><div class="sb"><span></span><span></span></div>${inner(S[b])}</div></div></div></div>`;
+const solo=(a,cls='')=>`<div class="duo ${cls}"><div class="half solo"><div class="ds"><div class="in"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner(S[a])}</div></div></div><i class="hinge" style="width:12px;border-radius:0 6px 6px 0"></i></div>`;
+function render(id){const PU=id==='pulse';const c=C[id],i=ORDER.indexOf(id),nx=ORDER[(i+1)%3];
+const fl=(cls,st,html)=>`<div class="float ${cls}" style="${st}">${html}</div>`;
+return `
+<section><div class="pnl cover"><div class="ghostT"><b>${c.tag[0]}</b><span>${c.tag[1]}</span></div><div class="mark">${logo(LG[id],c.a)}${c.n}</div>${phone('','',"display:none")}${PU?duo(c.s[1],c.s[0],'tiltd'):S[c.s[1]].replace('class="ph ','class="ph tilt2 ')+S[c.s[0]].replace('class="ph ','class="ph tilt ')}</div></section>
+<section class="quote"><blockquote>${c.q[0]}</blockquote><div class="who"><span class="av" style="background:${c.q[3]}">${c.q[1][0]}</span><div><b>${c.q[1]}</b><small>${c.q[2]} · persona quote, a research hypothesis</small></div></div></section>
+<section class="intro"><div>${c.desc.map(p=>`<p>${p}</p>`).join('')}</div><div class="meta"><div>Project<span>${c.n}</span></div><div>Category<span>${c.cat}</span></div><div>Type<span>Self-initiated concept</span></div><div>Year<span>2026</span></div></div></section>
+<section class="two"><div class="pnl"><div class="appicon">${logo(LG[id],c.a).replace('width="26" height="26"','width="110" height="110"').replace('class="logo"','class="logo" style="width:150px;height:150px;border-radius:40px;background:'+c.a+'"')}<span class="badge" style="background:${c.b}">1</span></div></div><div class="pnl" style="padding:30px"><div style="text-align:center"><div class="wordmark">${c.n}</div><p class="mute" style="margin:10px auto 0">${c.ind} · Dev Kandala</p></div></div></section>
+<section><div class="title"><h2>The bottleneck</h2><span class="ring"></span></div>
+<div class="stats">${c.stats.map(([b,t,col])=>`<div class="stat" style="color:${col=='#1d1d1f'?'#1d1d1f':col}"><b>${b}</b><p>${t}</p></div>`).join('')}</div>
+<p class="mute" style="font-size:14px">${c.statSrc}</p>
+<h3 style="font-size:28px;margin-top:50px">${c.barT}</h3>
+<div class="bigbars">${c.bars.map(([v,l,col])=>Array.from({length:Math.max(2,Math.round(v/6))},()=>`<i class="${col=='hatch'?'hatch':''}" style="height:${30+v*.7}%;${col=='hatch'?'':'background:'+col}"></i>`).join('')).join('<span style="width:14px"></span>')}</div>
+<div class="barlab" style="grid-template-columns:${c.bars.map(([v])=>Math.max(2,Math.round(v/6))+'fr').join(' ')}">${c.bars.map(([v,l])=>`<div><b>${v}%</b><span class="mute">${l}</span></div>`).join('')}</div></section>
+<section><div class="ps"><div class="l"><h3>Problem</h3><p>${c.prob}</p></div><div class="r"><h3>Solution</h3><p style="margin-left:auto">${c.sol}</p></div>
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none"><path d="M20 380 C 300 380, 420 120, 500 40" stroke="${c.b}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M500 40 C 580 120, 700 380, 980 380" stroke="#e2e2e1" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="20" cy="380" r="18" fill="${c.b}"/><circle cx="980" cy="380" r="18" fill="#e2e2e1"/></svg></div></section>
+<section><div class="title"><h2>Who is stuck</h2><span class="ring"></span></div>
+<p class="mute" style="margin-top:-24px">${c.why}</p>
+<div class="personas">${c.pers.map(([n,r,ini,col,li,q])=>`<div class="pers"><span class="av" style="background:${col}">${ini}</span><h3>${n}</h3><span class="mute">${r}</span><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><q>${q}</q></div>`).join('')}</div></section>
+<section><div class="title"><h2>Today's journey</h2><span class="ring"></span></div>
+<div class="flow">${c.flow.map(([t,s,p],k)=>`${k?'<span class="arrow"></span>':''}<div class="node" style="background:${p>=3?c.a:p==2?c.b:'var(--panel)'}">${t}${painDots(p)}<small>${s}</small></div>`).join('')}</div>
+<p class="mute" style="margin-top:18px;font-size:15px">Dots show how painful each step is today, rated from the research.</p></section>
+<section><div class="title"><h2>Design principles</h2><span class="ring"></span></div><div class="prin">${c.prin.map(([a,b])=>`<div>${a}<small>${b}</small></div>`).join('')}</div></section>
+<section><div class="title"><h2>The product</h2><span class="ring"></span></div>
+<div class="pnl show">${PU?duo(c.s[0],c.s[2],'tiltd'):S[c.s[0]].replace('class="ph ','class="ph tilt ')}${fl('','left:6%;top:16%;background:'+c.a,`<small>${c.fl[0]}</small><div class="big">${c.fl[1]}</div>`)}${fl('','right:6%;bottom:14%;background:#fff;max-width:240px',c.fl[2])}</div>
+<div class="cap"><h3>${c.cap[0][0]}</h3><p>${c.cap[0][1]}</p></div>
+<div class="two" style="margin-top:20px"><div class="pnl" style="min-height:700px">${PU?solo(c.s[1]):S[c.s[1]]}</div><div class="pnl" style="min-height:700px;background:${c.b}">${PU?solo(c.s[2]):S[c.s[2]]}</div></div>
+<div class="two"><div class="cap"><h3>${c.cap[1][0]}</h3><p>${c.cap[1][1]}</p></div><div class="cap"><h3>${c.cap[2][0]}</h3><p>${c.cap[2][1]}</p></div></div>
+<div class="pnl" style="padding:clamp(24px,5vw,70px) clamp(12px,4vw,60px);margin-top:20px">${D[id]}</div>
+<div class="cap"><h3>${c.cap[3][0]}</h3><p>${c.cap[3][1]}</p></div></section>
+<section><div class="title"><h2>Style guide</h2><span class="ring"></span></div>
+<div class="sw">${c.sw.map(([n,h,t])=>`<div style="background:${h};color:${t||'#1d1d1f'};${h=='#f1f2f2'?'border:1px solid #ddd':''}"><b>${n}</b>${h}</div>`).join('')}</div>
+<div class="type"><div class="pnl"><div class="aa">Aa</div><p style="margin-top:20px">Urbanist · Light 300 for display, Regular 400 for body, Semibold 600 for labels</p></div>
+<div class="pnl"><div style="font-size:40px;font-weight:300;line-height:1.05">Large, light headings<br>keep dense data calm.</div><div class="comp" style="margin-top:30px"><span class="btn">Primary</span><span class="btn y" style="background:${c.a}">Accent</span><span class="btn o">Secondary</span><span class="chip on">Chip on</span><span class="chip" style="background:#fff">Chip</span>${ic('up','k')}${ic('search')}</div><p class="mute" style="margin-top:24px">Pill shapes for actions, 24px card radius, one dark icon button per card for the main action.</p></div></div></section>
+<section><div class="title"><h2>How I'd validate it</h2><span class="ring"></span></div>
+<p class="mute" style="margin-top:-24px">Next step is testing with real users. These are targets, not results.</p>
+<table class="val"><thead><tr><th>Question</th><th>Method</th><th>Success looks like</th></tr></thead><tbody>${c.val.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<h3 style="font-size:28px;margin:44px 0 10px">Sources</h3><ol class="src">${c.src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ol>
+<p class="mute" style="font-size:14px">All product data, names and screens are made-up samples for this concept.</p></section>
+<div class="nextc"><a href="#home">All work</a><a href="#${nx}">Next: ${C[nx].n} ↗</a></div>`}
+ORDER.forEach(id=>{document.getElementById(id).innerHTML=recol(id,render(id))});
+document.getElementById('heroStage').innerHTML=recol('clearauth',S.c1.replace('class="ph ','class="ph tilt2 '))+recol('gridpath',S.g1.replace('class="ph ','class="ph tilt '))+recol('pulse',solo('p1','tilt'));
+document.getElementById('tiles').innerHTML=`<a class="tile" href="baseline.html" style="grid-column:1/-1"><div class="pnl" style="background:#80d0ea;height:auto;min-height:420px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px clamp(24px,5vw,70px);flex-wrap:wrap"><div style="max-width:560px;color:#13261d"><div style="font-size:15px;opacity:.75">New · Healthcare · Product design</div><div style="font-family:'Inter Tight',Urbanist,sans-serif;font-size:clamp(40px,5vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:10px">8 in 10 people with prediabetes don't know they have it.</div><div style="margin-top:14px;font-size:18px">Baseline: a 60-second risk check, a booked test and one swap a day, plus a care-team view built on my own model.</div></div><div style="font-family:'Inter Tight',sans-serif;font-size:clamp(60px,9vw,120px);font-weight:600;letter-spacing:-.06em;color:#13261d">baseline</div></div><h3>Baseline</h3><p>Healthcare · Prediabetes app, watch and care-team web</p></a>`+ORDER.map(id=>{const c=C[id];const tb={gridpath:'#0b1622',clearauth:'#e4f1ec',pulse:'#ff5a1f'}[id];return `<a class="tile" href="#${id}"><div class="pnl" style="background:${tb}">${recol(id,id==='pulse'?solo(c.s[0]):S[c.s[0]])}</div><h3>${c.n}</h3><p>${c.ind} · ${c.cat}</p></a>`}).join('');
+const views=[...document.querySelectorAll('.view')];
+function route(){const h=location.hash.slice(1),v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.style.display=x===v?'block':'none');document.querySelectorAll('nav a.t').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v.id));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

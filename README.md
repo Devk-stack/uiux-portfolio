@@ -1,6 +1,8 @@
-# Dev Kandala: product design and UX portfolio
+# Dev Kandala: project management consultant, with product design and UX
 
 Live site: https://devk-stack.github.io/uiux-portfolio/
+
+I work in project management and PMO consulting (CAPM; Accenture Strategy, EDP Renewables). The site leads with my PMO, operations and analytics projects; the product design case studies below are my second focus.
 
 Five self-initiated case studies, each starting from a documented industry bottleneck and published data:
 

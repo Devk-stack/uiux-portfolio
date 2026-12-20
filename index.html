@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;600&family=Doto:wght@600;800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Urbanist:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@300;600&family=Doto:wght@600;800&family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f6f6f5;--panel:#e9e9e8;--ink:#1d1d1f;--mute:#77777a;--y:#f4f36d;--b:#c3d7dc;--l:#d9d5f3;--m:#cfe9dc;--p:#f5d3c4;--line:#dcdcdb}
 *{box-sizing:border-box;min-width:0}
@@ -27,93 +27,110 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 </head>
 <body>
 <style>
-nav{position:sticky;top:0;z-index:9;background:rgba(246,246,245,.92);backdrop-filter:blur(10px)}
-nav .w{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap}
-nav .me{font-weight:600;font-size:18px;text-decoration:none;margin-right:auto}
-nav a.t{text-decoration:none;font-size:15px;padding:9px 16px;border-radius:40px}
-nav a.t:hover,nav a.t[aria-current]{background:var(--panel)}
-@media(max-width:640px){nav .me{width:100%;margin-top:10px}nav a.t{padding:8px 12px;font-size:14px}}
+/* ===== portfolio shell ===== */
+.sh{--s-ink:#111214;--s-mu:#6b6c72;--s-line:#e6e6e8;--s-soft:#f5f5f3;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--s-ink)}
+nav.sh{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--s-line)}
+nav.sh .w{display:flex;align-items:center;gap:6px;min-height:66px;flex-wrap:wrap}
+nav.sh .me{font-weight:700;font-size:17px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav.sh .me i{width:30px;height:30px;border-radius:9px;background:var(--s-ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+nav.sh a.t{text-decoration:none;font-size:15px;font-weight:500;padding:9px 14px;border-radius:10px;color:var(--s-ink)}
+nav.sh a.t:hover{background:var(--s-soft)}nav.sh a.t[aria-current]{background:var(--s-ink);color:#fff}
+nav.sh a.cta{margin-left:8px;border:1.5px solid var(--s-ink);border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px;text-decoration:none}
+@media(max-width:700px){nav.sh .me{width:100%;margin:12px 0 2px}nav.sh a.cta{display:none}nav.sh a.t{padding:8px 10px}}
+body.shell{background:#fff}
+.sh h1,.sh h2,.sh h3{font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.03em}
+.eyebrow{font-size:15px;color:var(--s-mu);font-weight:500}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn2{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:14px 20px;font-weight:600;font-size:16px;text-decoration:none;background:var(--s-ink);color:#fff}
+.btn2.o{background:#fff;color:var(--s-ink);border:1.5px solid var(--s-ink)}
 </style>
-<nav><div class="w"><a class="me" href="#home">Dev Kandala</a><a class="t" href="curbcut.html">Curbcut</a><a class="t" href="baseline.html">Baseline</a><a class="t" href="#gridpath">GridPath</a><a class="t" href="#clearauth">ClearAuth</a><a class="t" href="#pulse">Pulse</a><a class="t" href="#about">About</a></div></nav>
+<nav class="sh"><div class="w"><a class="me" href="#home"><i>DK</i>Dev Kandala</a><a class="t" href="#case-studies">Case studies</a><a class="t" href="#projects">Projects</a><a class="t" href="#about">About</a><a class="cta" href="mailto:devnathkandala10@gmail.com">Get in touch</a></div></nav>
 
+<main id="home" class="view sh">
 <style>
-/* device + panel kit */
-.pnl{background:var(--panel);border-radius:44px;position:relative;overflow:hidden}
-.ph{width:290px;aspect-ratio:9/19.3;border-radius:50px;background:#1b1b1d;padding:9px;box-shadow:inset 0 0 0 2px #4a4a4d,inset 0 0 0 4px #111,0 50px 80px -40px rgba(0,0,0,.55);flex:none}
-.scr{height:100%;border-radius:42px;background:#f1f2f2;overflow:hidden;position:relative;padding:52px 16px 16px;font:14px/1.35 Urbanist,sans-serif;color:#1d1d1f}
-.scr::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:92px;height:27px;border-radius:20px;background:#0c0c0d}
-.sb{position:absolute;top:15px;left:28px;right:24px;display:flex;justify-content:space-between;font-weight:600;font-size:13px}
-.tilt{transform:perspective(1600px) rotateX(14deg) rotateY(-16deg) rotateZ(14deg)}
-.tilt2{transform:perspective(1600px) rotateX(10deg) rotateY(18deg) rotateZ(-10deg)}
-.ic{width:40px;height:40px;border-radius:50%;background:#e3e5e5;display:grid;place-items:center;flex:none}
-.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-.ic.k{background:#1d1d1f;color:#fff}.ic.y{background:var(--y)}
-.row{display:flex;gap:8px;align-items:center}
-.hi{font-size:27px;font-weight:300;line-height:1.05;margin:14px 0 12px}
-.chips{display:flex;gap:6px;overflow:hidden;margin:10px 0}
-.chip{border-radius:30px;padding:8px 14px;background:#e3e5e5;font-size:13px;white-space:nowrap}
-.chip.on{background:#1d1d1f;color:#fff}
-.cd{border-radius:24px;padding:14px;margin-top:8px;position:relative}
-.cd .big{font-size:30px;font-weight:300;line-height:1}
-.cd small{display:block;color:#5e5e62;font-size:12px}
-.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:16px;height:6px;border-radius:4px;background:#d0d2d2}.dots i.f{background:#1d1d1f}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;padding:11px 16px;font-weight:600;font-size:13px;background:#1d1d1f;color:#fff}
-.btn.y{background:var(--y);color:#1d1d1f}.btn.o{background:none;border:1px solid #1d1d1f;color:#1d1d1f}
-.stripes{display:flex;gap:4px;align-items:flex-end;height:90px}.stripes i{flex:1;border-radius:6px}
-.hatch{background:repeating-linear-gradient(-60deg,#fff 0 3px,#d6d6d6 3px 5px)}
-.float{position:absolute;border-radius:26px;padding:16px 18px;box-shadow:0 30px 50px -30px rgba(0,0,0,.35);font:14px/1.3 Urbanist,sans-serif}
-.float .big{font-size:28px;font-weight:300}
-@media(max-width:760px){.float{display:none}}
-/* laptop */
-.lap{width:min(860px,100%);margin:0 auto}
-.lap .lid{background:#1b1b1d;border-radius:22px 22px 0 0;padding:14px 14px 10px}
-.lap .base{height:16px;background:linear-gradient(#cfcfcf,#a9a9a9);border-radius:0 0 18px 18px;width:108%;margin-left:-4%}
-.dsk{color:#1d1d1f;background:#f1f2f2;border-radius:10px;overflow:hidden;font:13px/1.4 Urbanist,sans-serif;display:grid;grid-template-columns:170px minmax(0,1fr);min-height:420px}
-.dsk aside{background:#fff;padding:18px 12px}.dsk aside b{display:block;font-size:17px;margin:0 6px 16px}
-.dsk aside span{display:block;padding:9px 12px;border-radius:20px;margin:2px 0;color:#5e5e62}.dsk aside span.on{background:#1d1d1f;color:#fff}
-.dsk main{padding:18px 20px}
-.dsk table{width:100%;border-collapse:separate;border-spacing:0 6px}
-.dsk td,.dsk th{padding:9px 10px;text-align:left}.dsk th{font-weight:500;color:#77777a;font-size:12px}
-.dsk td{background:#fff}.dsk td:first-child{border-radius:16px 0 0 16px}.dsk td:last-child{border-radius:0 16px 16px 0}
-.tag{border-radius:20px;padding:4px 10px;font-size:12px;white-space:nowrap}
-@media(max-width:700px){.dsk{grid-template-columns:1fr}.dsk aside{display:none}.dsk .hd{display:none}}
+.sh.view{background:#fff}.hm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center;padding-block:clamp(40px,6vw,90px) 40px}
+.hm h1{font-size:clamp(40px,5.6vw,72px);font-weight:700;line-height:1.02}
+.hm h1 span{color:var(--s-mu);font-weight:500}
+.hm .lede{font-size:clamp(17px,1.5vw,20px);color:#3c3d42;margin-top:22px;max-width:46ch}
+.hm .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:14.5px;color:var(--s-mu)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(150px,auto);gap:12px}
+.mo{border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;min-height:150px;transition:transform .2s}
+.mo:hover{transform:translateY(-3px)}
+.mo .k{font-size:13px;font-weight:600;opacity:.8}.mo .v{font-size:clamp(30px,3.2vw,44px);line-height:1;letter-spacing:-.03em}
+.mo .n{font-size:15px;font-weight:600}
+.mo.big{grid-row:span 2}
+@media(max-width:900px){.hm{grid-template-columns:1fr}}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:20px 70px}
+.entry{border:1.5px solid var(--s-line);border-radius:26px;padding:clamp(24px,3vw,40px);text-decoration:none;display:flex;flex-direction:column;gap:14px;transition:border-color .2s}
+.entry:hover{border-color:var(--s-ink)}
+.entry h2{font-size:clamp(30px,3.4vw,44px);font-weight:700;display:flex;align-items:baseline;gap:12px}
+.entry h2 small{font-size:18px;color:var(--s-mu);font-weight:500}
+.entry p{color:#3c3d42;margin:0}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:28px;border-radius:8px}
+.entry .go{margin-top:auto;font-weight:600}
+@media(max-width:800px){.entries{grid-template-columns:1fr}}
 </style>
-
-<main id="home" class="view">
-<style>
-.hero{padding-block:40px 20px}
-.hero h1{font-size:clamp(54px,10vw,150px)}
-.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;margin-top:26px;align-items:flex-end}
-.hero .sub p{font-size:clamp(18px,1.8vw,22px);margin:0;max-width:40ch}
-.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{background:var(--panel);border-radius:40px;padding:10px 18px;font-size:15px}
-.stage{height:clamp(420px,52vw,640px);margin-top:34px;display:flex;justify-content:center;align-items:center;gap:clamp(-120px,-6vw,-30px)}
-.stage .ph{margin:0 -40px}
-@media(max-width:760px){.stage .ph:nth-child(1),.stage .ph:nth-child(3){display:none}}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:60px 0 30px}
-.tile{text-decoration:none}
-.tile .pnl{height:440px;display:grid;place-items:center}
-.tile .ph{transform:scale(.82) perspective(1600px) rotateX(12deg) rotateZ(10deg);transition:transform .4s}
-.tile:hover .ph{transform:scale(.86) perspective(1600px) rotateX(8deg) rotateZ(6deg)}
-.tile h3{font-size:30px;margin:18px 4px 4px}.tile p{margin:0 4px;color:var(--mute)}
-@media(max-width:900px){.tiles{grid-template-columns:1fr}}
-.sech{font-size:clamp(44px,7vw,96px);padding-top:40px}
-</style>
-<section class="w hero">
-<h1>Dev Kandala</h1>
-<div class="sub"><p>Product designer and UX researcher with a PMO and operations background. I design for the places where work piles up.</p>
-<div class="pills"><span>Product design</span><span>UI/UX design</span><span>UX research</span><span>PMO consulting</span></div></div>
-<div class="pnl stage" id="heroStage"></div>
+<section class="w hm">
+<div><div class="eyebrow">Product designer · UX researcher · PMO consultant</div>
+<h1>I design for the places where work piles up. <span>Then I measure whether it moved.</span></h1>
+<p class="lede">Before I designed screens, I filled them in: project schedules, cost files, forecasts and status decks at Accenture Strategy and EDP Renewables. Now I turn documented industry bottlenecks into products, and I code the analysis myself in Python and SQL.</p>
+<div class="btns"><a class="btn2" href="#case-studies">View case studies</a><a class="btn2 o" href="#projects">View projects</a></div>
+<div class="facts"><span>Dallas, Texas · open to relocation</span><span>M.Sc. UT Arlington</span><span>CAPM</span></div></div>
+<div class="mosaic" id="mosaic"></div>
 </section>
-<section class="w">
-<h2 class="sech">Case studies</h2>
-<p class="mute" style="margin-top:14px">Self-initiated concepts, 2026. Each one starts from a documented industry bottleneck and published data.</p>
-<div class="tiles" id="tiles"></div>
+<section class="w entries">
+<a class="entry" href="#case-studies"><div class="dots"><i style="background:#1f3dff"></i><i style="background:#80d0ea"></i><i style="background:#0b1622"></i><i style="background:#0f3b45"></i><i style="background:#ff5a1f"></i></div><h2>Case studies <small>5</small></h2><p>End-to-end product design on real bottlenecks in design tools, healthcare, energy and project management: research, journeys, product screens, success metrics and test plans.</p><span class="go">Explore case studies →</span></a>
+<a class="entry" href="#projects"><div class="dots"><i style="background:#f1c40f"></i><i style="background:#2e7d5b"></i><i style="background:#c0392b"></i><i style="background:#34495e"></i></div><h2>Projects <small>17</small></h2><p>Analytics and automation on GitHub: energy fleets, healthcare data, PMO portfolios and commercial analytics, in Python, SQL, Power BI and Excel.</p><span class="go">Explore projects →</span></a>
 </section>
 </main>
 
+<section id="case-studies" class="view sh">
+<style>
+.ix{padding-block:clamp(40px,6vw,80px) 30px}
+.ix h1{font-size:clamp(40px,6vw,76px);font-weight:700}
+.ix p{color:#3c3d42;font-size:18px;margin-top:14px}
+.cl{display:grid;gap:22px;padding-bottom:80px}
+.cr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;text-decoration:none;border-top:1px solid var(--s-line);padding-top:22px}
+.cover2{border-radius:26px;aspect-ratio:16/10;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover2 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.cover2 .bigstat{font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.04em}
+.cover2 .cap2{font-size:clamp(15px,1.5vw,19px);max-width:30ch;margin-top:10px}
+.cr h2{font-size:clamp(30px,3.4vw,44px);font-weight:700}
+.cr .meta2{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.cr .meta2 span{background:var(--s-soft);border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:500}
+.cr p{color:#3c3d42;margin:0 0 16px}
+.cr .go{font-weight:600}
+.cr:hover .go{text-decoration:underline}
+@media(max-width:860px){.cr{grid-template-columns:1fr}}
+</style>
+<div class="w ix"><div class="eyebrow">Case studies</div><h1>Five products, five bottlenecks</h1><p>Self-initiated concepts, 2026. Each starts from published data, and each has its own visual identity.</p></div>
+<div class="w cl" id="clist"></div>
+</section>
+
+<section id="projects" class="view sh">
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.filters button{font:600 14.5px "Plus Jakarta Sans",sans-serif;border:1.5px solid var(--s-line);background:#fff;border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--s-ink);color:#fff;border-color:var(--s-ink)}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:20px 80px}
+.pc2{border:1.5px solid var(--s-line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .2s}
+.pc2:hover{border-color:var(--s-ink)}
+.pc2 .cat{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--s-mu)}.pc2 .cat i{width:10px;height:10px;border-radius:3px}
+.pc2 h3{font-size:19px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.pc2 p{margin:0;color:#3c3d42;font-size:15.5px}
+.pc2 .tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}.pc2 .tl span{background:var(--s-soft);border-radius:7px;padding:4px 8px;font-size:12.5px;font-weight:500}
+.pc2 .gh{font-size:14px;font-weight:600}
+@media(max-width:980px){.pg{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pg{grid-template-columns:1fr}}
+</style>
+<div class="w ix"><div class="eyebrow">Projects</div><h1>Analytics I built and shipped</h1><p>17 public projects on GitHub. Each answers one business question, with the code, an executive summary and a dashboard. Simulated or illustrative data is labelled.</p>
+<div class="filters" id="filters"></div></div>
+<div class="w pg" id="pgrid"></div>
+</section>
+
+
 <style>
 /* case study modules */
-.cs section{padding:28px 0}
+.cs section{padding:28px 0;overflow-x:clip}
 .cover{height:clamp(480px,62vw,780px);display:flex;align-items:center;justify-content:center;gap:0}
 .cover .mark{position:absolute;top:34px;left:38px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:20px}
 .cover .ph{margin:0 -30px}
@@ -302,10 +319,10 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 <article id="clearauth" class="view cs w"></article>
 <article id="pulse" class="view cs w"></article>
 
-<article id="about" class="view w">
+<article id="about" class="view w sh">
 <style>
 .ab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;padding:50px 0}
-.ab h1{font-size:clamp(48px,7vw,96px)}
+.ab h1{font-size:clamp(40px,6vw,76px);font-weight:700}.sh .sk h3{font-weight:700;font-size:20px}.sh .sk div{background:#f5f5f3;border-radius:22px}
 .xp{list-style:none;padding:0;margin:0}.xp li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 .xp b{display:block;font-weight:600}.xp span{color:var(--mute)}
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0}
@@ -331,14 +348,14 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 </article>
 
 <style>
-footer{background:var(--ink);color:#f6f6f5;border-radius:44px 44px 0 0;margin-top:40px}
+footer{background:#111214;color:#f6f6f5;margin-top:40px;font-family:'Plus Jakarta Sans',sans-serif}
 footer .w{padding-block:60px 40px}
-footer h2{font-size:clamp(44px,7vw,96px)}
+footer h2{font-size:clamp(34px,5vw,64px);font-weight:700;letter-spacing:-.03em;font-family:'Plus Jakarta Sans',sans-serif}
 footer .row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-footer .row2 a,footer .row2 span{border:1px solid #555;border-radius:40px;padding:12px 22px;text-decoration:none;color:#f6f6f5}
+footer .row2 a,footer .row2 span{border:1px solid #555;border-radius:12px;padding:12px 22px;text-decoration:none;color:#f6f6f5}
 footer .row2 a:hover{background:#f6f6f5;color:var(--ink)}
 </style>
-<footer><div class="w"><h2>Let's work on your bottleneck</h2>
+<footer><div class="w"><h2>Let's work on your bottleneck.</h2>
 <div class="row2"><span>devnathkandala10@gmail.com</span><a href="https://www.linkedin.com/in/devnath-kandala">LinkedIn</a><a href="https://github.com/Devk-stack">GitHub</a><span>Dallas, Texas · open to relocation</span></div></div></footer>
 
 <script>
@@ -348,7 +365,7 @@ const I={search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),bel
 const ic=(k,c='')=>`<span class="ic ${c}">${I[k]}</span>`;
 const av=(t,bg)=>`<span class="ic" style="background:${bg};font-weight:600;font-size:13px">${t}</span>`;
 const top=(l,r)=>`<div class="row">${l}<span style="flex:1"></span>${r}</div>`;
-const phone=(inner,cls='',st='')=>`<div class="ph ${cls}" style="${st}"><div class="scr"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner}</div></div>`;
+const phone=(inner,cls='',st='')=>`<div class="ph ${cls}" style="${st}"><div class="scr"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner}<div class="tabbar"><i class="on"></i><i></i><i></i><i></i></div></div></div>`;
 const dots=n=>`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>`;
 const Y='#f4f36d',B='#c3d7dc',L='#d9d5f3',M='#cfe9dc',P='#f5d3c4',W='#fff';
 
@@ -507,12 +524,45 @@ return `
 <table class="val"><thead><tr><th>Question</th><th>Method</th><th>Success looks like</th></tr></thead><tbody>${c.val.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
 <h3 style="font-size:28px;margin:44px 0 10px">Sources</h3><ol class="src">${c.src.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('')}</ol>
 <p class="mute" style="font-size:14px">All product data, names and screens are made-up samples for this concept.</p></section>
-<div class="nextc"><a href="#home">All work</a><a href="#${nx}">Next: ${C[nx].n} ↗</a></div>`}
+<div class="nextc"><a href="#case-studies">All case studies</a><a href="#${nx}">Next: ${C[nx].n} ↗</a></div>`}
 ORDER.forEach(id=>{document.getElementById(id).innerHTML=recol(id,render(id))});
-document.getElementById('heroStage').innerHTML=recol('clearauth',S.c1.replace('class="ph ','class="ph tilt2 '))+recol('gridpath',S.g1.replace('class="ph ','class="ph tilt '))+recol('pulse',solo('p1','tilt'));
-document.getElementById('tiles').innerHTML=`<a class="tile" href="curbcut.html" style="grid-column:1/-1"><div class="pnl" style="background:#1f3dff;height:auto;min-height:400px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px clamp(24px,5vw,70px);flex-wrap:wrap"><div style="max-width:600px;color:#fff;font-family:Outfit,Urbanist,sans-serif"><div style="font-size:15px;opacity:.8">New · Design tools · Accessibility</div><div style="font-size:clamp(38px,4.8vw,62px);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin-top:10px">95.9% of top home pages fail WCAG. <b style="font-weight:600">Most failures are decided in the design file.</b></div><div style="margin-top:14px;font-size:18px;color:#dfe3ff">Curbcut: an accessibility co-pilot that checks as you design and writes the handoff spec.</div></div><div style="width:170px;height:170px;border-radius:44px;background:#e4ff4e;display:grid;place-items:center"><svg width="110" height="110" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#1f3dff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div><h3>Curbcut</h3><p>Design tools · Accessibility co-pilot for product designers</p></a><a class="tile" href="baseline.html" style="grid-column:1/-1"><div class="pnl" style="background:#80d0ea;height:auto;min-height:420px;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px clamp(24px,5vw,70px);flex-wrap:wrap"><div style="max-width:560px;color:#13261d"><div style="font-size:15px;opacity:.75">New · Healthcare · Product design</div><div style="font-family:'Inter Tight',Urbanist,sans-serif;font-size:clamp(40px,5vw,66px);font-weight:500;letter-spacing:-.04em;line-height:1.02;margin-top:10px">8 in 10 people with prediabetes don't know they have it.</div><div style="margin-top:14px;font-size:18px">Baseline: a 60-second risk check, a booked test and one swap a day, plus a care-team view built on my own model.</div></div><div style="font-family:'Inter Tight',sans-serif;font-size:clamp(60px,9vw,120px);font-weight:600;letter-spacing:-.06em;color:#13261d">baseline</div></div><h3>Baseline</h3><p>Healthcare · Prediabetes app, watch and care-team web</p></a>`+ORDER.map(id=>{const c=C[id];const tb={gridpath:'#0b1622',clearauth:'#e4f1ec',pulse:'#ff5a1f'}[id];return `<a class="tile" href="#${id}"><div class="pnl" style="background:${tb}">${recol(id,id==='pulse'?solo(c.s[0]):S[c.s[0]])}</div><h3>${c.n}</h3><p>${c.ind} · ${c.cat}</p></a>`}).join('');
+
+const CS=[
+ {h:'curbcut.html',n:'Curbcut',ind:'Design tools · Accessibility',bg:'#1f3dff',fg:'#fff',ac:'#e4ff4e',ff:"Outfit,sans-serif",fw:600,stat:'95.9%',cap:'of the top million home pages fail WCAG. Most failures are decided in the design file.',d:'An accessibility co-pilot that checks contrast, labels and alt text as designers work, and writes the handoff spec for engineers.',tags:['Design tools','Plugin + web','WebAIM 2026 data']},
+ {h:'baseline.html',n:'Baseline',ind:'Healthcare · Prevention',bg:'#80d0ea',fg:'#13261d',ac:'#13261d',ff:"'Inter Tight',sans-serif",fw:600,stat:'8 in 10',cap:'people with prediabetes don\u2019t know they have it.',d:'A 60-second risk check, a booked test and one swap a day, plus a care-team outreach view built on my own risk model.',tags:['Mobile + watch','Care-team web','CDC data']},
+ {h:'#gridpath',n:'GridPath',ind:'Energy · Grid interconnection',bg:'#0b1622',fg:'#e8f0f6',ac:'#c6f432',ff:"'Space Grotesk',sans-serif",fw:600,stat:'5+ years',cap:'median wait in US grid queues, and most projects never get built.',d:'A queue tracker that turns study PDFs and deadlines into one decision workspace for renewable developers.',tags:['Mobile + desktop','B2B','LBNL data']},
+ {h:'#clearauth',n:'ClearAuth',ind:'Healthcare · Prior authorization',bg:'#e4f1ec',fg:'#0f3b45',ac:'#ff6b5b',ff:"Fraunces,serif",fw:300,stat:'93%',cap:'of physicians say prior authorization delays care.',d:'A clinic workspace that fills requests from the chart, catches gaps before submission and tracks the CMS decision clocks.',tags:['Mobile + desktop','B2B','AMA + CMS data']},
+ {h:'#pulse',n:'Pulse',ind:'Enterprise · PMO',bg:'#ff5a1f',fg:'#111',ac:'#111',ff:"Archivo,sans-serif",fw:900,stat:'~50%',cap:'of project teams build status reports by hand, without real-time KPIs.',d:'A status report that drafts itself from schedule and cost data, and a sponsor view built around decisions.',tags:['Dual-screen + desktop','Enterprise','Wellingtone data']}];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cover=c=>`<div class="cover2" style="background:${c.bg};color:${c.fg}"><div class="top"><span>${c.n}</span><span style="background:${c.ac};color:${c.bg};border-radius:8px;padding:5px 10px">${c.ind.split(' · ')[0]}</span></div><div><div class="bigstat" style="font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</div><div class="cap2">${c.cap}</div></div></div>`;
+document.getElementById('clist').innerHTML=CS.map(c=>`<a class="cr" href="${c.h}">${cover(c)}<div><div class="eyebrow">${c.ind}</div><h2>${c.n}</h2><div class="meta2">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${c.d}</p><span class="go">Read the case study →</span></div></a>`).join('');
+document.getElementById('mosaic').innerHTML=CS.map((c,i)=>`<a class="mo${i===0?' big':''}" href="${c.h}" style="background:${c.bg};color:${c.fg}"><span class="k">${c.ind.split(' · ')[0]}</span><span><span class="v" style="display:block;font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</span><span class="n">${c.n}</span></span></a>`).join('')+`<a class="mo" href="#projects" style="background:#fff;color:#111214;border:1.5px solid #e6e6e8"><span class="k">GitHub</span><span><span class="v" style="display:block;font-weight:700">17</span><span class="n">Analytics projects</span></span></a>`;
+const PJ=[
+['Energy','Fleet-generation-analytics','Where a 50-plant solar and wind fleet loses energy and revenue','5.1M rows of SCADA data.','Python,SQL (DuckDB),Power BI'],
+['Energy','Solar-OM-analytics','Where a 12-site solar fleet spends its maintenance budget','500k O&M work orders.','Python,SQL (DuckDB),Excel,Power BI'],
+['Energy','solar-om-triage-agent','AI agent that triages solar underperformance','Quantifies revenue at risk and drafts work orders (synthetic data).','Python,LLM agent'],
+['Energy','Solar-portfolio-DCF','Which solar projects deserve capital?','With a $1.6B budget, fund 7 of 12 simulated projects: $185M NPV, 9.2% IRR vs 7.5% hurdle.','SQL,Python,Monte Carlo,Excel'],
+['Healthcare','Diabetes-risk-tiers','Who should a clinic contact first?','Contacting the top 30% by risk reaches 59% of cases.','Python,ML'],
+['Healthcare','AI-cancer-screening-triage','Where to set an AI screening alert threshold','A cost-based threshold catches 211 of 212 cancers with 50 false alarms.','Python,ML'],
+['Healthcare','Clinical-trial-operations','Will the trial finish on time?','Enrollment is 191 patients behind plan; best case still slips about 2 months (simulated).','Python'],
+['Healthcare','Patient-survival','What predicts patient survival?','Median survival is 428 days for fully active patients vs 201 for limited ones.','Python,Survival analysis'],
+['Healthcare','COVID-hospital-strain','How cases turned into hospital strain','Admissions followed cases by about 9 days; vaccination halved hospital burden per case.','Python'],
+['Healthcare','COVID-vaccine-rollout','Who supplied the world\u2019s COVID vaccines','Two mRNA makers supplied 87% of 3.5B doses; national income set the pace.','Python'],
+['Healthcare','Health-spending-vs-outcomes','Does more health spending buy longer lives?','The US spent 2.1x the peer average with 3.6 fewer years of life expectancy.','Python'],
+['PMO & operations','PMO-portfolio-health','Which projects are in trouble?','52 of 200 projects are red; forecast overrun is $64.4M (simulated).','Python,Earned value'],
+['PMO & operations','Automated-monthly-reporting','One command, a full monthly board pack','Makes a board deck, Excel workbook and summary for any month.','Python,Automation'],
+['PMO & operations','AI-use-case-prioritization','Which AI use cases to fund first','The top five carry about $60M of expected net value (illustrative).','Python,Monte Carlo'],
+['Commercial','Competitive-analysis-share-shift','Who is taking share, and where?','A low-price entrant took 67% of share gained in 2 years (1.3M simulated deals).','SQL,Python,Excel'],
+['Commercial','Sales-data-automation-pipeline','Where is margin leaking?','3M simulated order lines: gross margin fell 1.0 pt (~$4.4M/yr), almost all in one channel.','SQL,Python,Excel'],
+['Commercial','Retail-demand-forecasting','Forecasting demand to cut inventory','Same fill rate with 19% less stock across 200 products.','Python,LightGBM']];
+const PCOL={'Energy':'#f1c40f','Healthcare':'#2e7d5b','PMO & operations':'#c0392b','Commercial':'#34495e'};
+let flt='All';
+const drawP=()=>{document.getElementById('pgrid').innerHTML=PJ.filter(p=>flt==='All'||p[0]===flt).map(p=>`<a class="pc2" href="https://github.com/Devk-stack/${p[1]}"><span class="cat"><i style="background:${PCOL[p[0]]}"></i>${esc(p[0])}</span><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><div class="tl">${p[4].split(',').map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="gh">View on GitHub →</span></a>`).join('');
+document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flt))};
+document.getElementById('filters').innerHTML=['All','Energy','Healthcare','PMO & operations','Commercial'].map(f=>`<button type="button" data-f="${f}">${f}${f==='All'?' · '+PJ.length:''}</button>`).join('');
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.f;drawP()}});drawP();
 const views=[...document.querySelectorAll('.view')];
-function route(){const h=location.hash.slice(1),v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.style.display=x===v?'block':'none');document.querySelectorAll('nav a.t').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+v.id));window.scrollTo(0,0)}
+function route(){const h=location.hash.slice(1),v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.style.display=x===v?'block':'none');const key=v.classList.contains('cs')?'case-studies':v.id;document.querySelectorAll('nav a.t').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+key));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 }
 </script>

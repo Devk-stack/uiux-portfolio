@@ -327,7 +327,7 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 .xp b{display:block;font-weight:600}.xp span{color:var(--mute)}
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0}
 .sk div{background:var(--panel);border-radius:34px;padding:26px}.sk h3{font-size:24px;margin-bottom:12px}
-@media(max-width:860px){.ab{grid-template-columns:1fr}.sk{grid-template-columns:1fr 1fr}.xp li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.sk{grid-template-columns:1fr;gap:10px}.sk div{border-radius:22px;padding:20px;line-height:1.45}.sk h3{font-size:20px;margin-bottom:6px}.xp li{grid-template-columns:1fr;gap:2px}}
 </style>
 <div class="ab"><h1>From the operations side, into design</h1>
 <div><p style="font-size:20px">Before I designed screens, I was the person filling them in: project schedules, cost files, forecasts and status decks. My case studies start with the work behind the screen.</p>
@@ -356,17 +356,22 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 .badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .bd{border-radius:20px;padding:18px;display:flex;gap:12px;align-items:center;background:#f5f5f3}
 .bd i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:14px;flex:none}
-.bd b{display:block;font-size:15px}.bd small{color:#6b6c72;font-size:13px}
+.bd b{display:block;font-size:15px;line-height:1.3}.bd small{display:block;color:#6b6c72;font-size:13px;line-height:1.35;margin-top:3px}
 .off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .off div{border-radius:22px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
 .off b{font-size:22px;letter-spacing:-.02em}
 .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:210px;gap:12px;margin-top:12px}.gal figure{margin:0;position:relative;border-radius:20px;overflow:hidden;grid-column:span 1;grid-row:span 2}.gal img{width:100%;height:100%;object-fit:cover;display:block}.gal figcaption{position:absolute;left:10px;bottom:10px;right:10px;background:rgba(255,255,255,.92);border-radius:10px;padding:6px 9px;font-size:12.5px;font-weight:600;color:#111}
 @media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.gal figure:last-child{grid-column:span 2;grid-row:span 1}}
-@media(max-width:860px){.imp{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}.off{grid-template-columns:1fr}.tlx .seg span{font-size:11px;padding:0 6px}}
+.tleg{display:none}
+@media(max-width:860px){.imp{grid-template-columns:1fr}.ic2{grid-template-columns:1fr;gap:14px;padding:20px;border-radius:22px}.lg2{width:52px;height:52px;border-radius:14px;font-size:17px}.ic2 p{line-height:1.5}
+.badges{grid-template-columns:1fr;gap:10px}.bd{padding:14px 16px;border-radius:18px}
+.off{grid-template-columns:1fr;gap:10px}.off div{min-height:0;padding:20px;border-radius:20px}.off b{font-size:18px;line-height:1.3}
+.tlx .seg span{font-size:0;padding:0}.tlx .seg{height:22px}.tlx .seg span{height:18px;border-radius:6px}.tlx .yrs{font-size:11px}.tlx .yrs span:nth-child(even){visibility:hidden}
+.tleg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13px;font-weight:600}.tleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}}
 </style>
 <h2 style="font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-.03em;margin-top:30px">Where I've delivered</h2>
 <div class="tlx"><div class="seg" id="tseg"></div><div class="yrs"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
-<div class="imp" id="impc"></div>
+<div class="tleg" id="tleg"></div><div class="imp" id="impc"></div>
 <h2 style="font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-top:50px">Education and credentials</h2>
 <div class="badges"><div class="bd"><i style="background:#0064B1">UTA</i><div><b>M.Sc. Industrial Eng. &amp; Mgmt</b><small>UT Arlington · 2026 · distinction</small></div></div><div class="bd"><i style="background:#7a1f2b">JN</i><div><b>B.Tech Mechanical</b><small>JNTU Hyderabad · 2020 · distinction</small></div></div><div class="bd"><i style="background:#1d4e89">PMI</i><div><b>CAPM</b><small>Project Management Institute</small></div></div><div class="bd"><i style="background:#051c2c">Mc</i><div><b>Forward Program</b><small>McKinsey.org · 2025</small></div></div></div>
 <h2 style="font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.03em;margin-top:50px">Off the clock</h2>
@@ -380,7 +385,7 @@ const R=[
  {c:'University of Texas at Arlington',t:'Teaching Assistant',d:'Jan – May 2026',col:'#0064B1',m:'UTA',f:'uta',big:'10',what:'students brought back from academic probation',p:'Operations Research and Quality Systems Engineering: taught and ran labs for 140 students.'}];
 document.getElementById('impc').innerHTML=R.map(r=>`<div class="ic2"><div class="lg2" style="background:${r.col}">${r.m}<img src="logos/${r.f}.png" alt="${r.c} logo" onerror="this.remove()"></div><div><div class="big3">${r.big}</div><div class="what">${r.what}</div><div class="chips2"><span>${r.c}</span><span>${r.t}</span><span>${r.d}</span></div><p>${r.p}</p></div></div>`).join('');
 const Y0=2019,span=8,pc=y=>((y-Y0)/span*100).toFixed(2)+'%';
-document.getElementById('tseg').innerHTML=[[2019.75,2020.25,'DRDO','#1d3c78'],[2020.42,2023,'Accenture','#A100FF'],[2023,2023.5,'BRDG','#1F3864'],[2023.6,2026.4,'M.Sc. UT Arlington','#0064B1'],[2024.42,2024.67,'EDPR','linear-gradient(90deg,#2fd06b,#1fb6d9,#7b5cf0)']].map(([a,b,l,c],i)=>`<span style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)});background:${c};top:${i===4?'0':'0'};${i===4?'z-index:2;outline:2px solid #fff':''}" title="${l}">${l}</span>`).join('');
+const TL=[[2019.75,2020.25,'DRDO','#1d3c78'],[2020.42,2023,'Accenture','#A100FF'],[2023,2023.5,'BRDG','#1F3864'],[2023.6,2026.4,'M.Sc. UT Arlington','#0064B1'],[2024.42,2024.67,'EDPR','linear-gradient(90deg,#2fd06b,#1fb6d9,#7b5cf0)']];document.getElementById('tseg').innerHTML=TL.map(([a,b,l,c],i)=>`<span style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)});background:${c};top:${i===4?'0':'0'};${i===4?'z-index:2;outline:2px solid #fff':''}" title="${l}">${l}</span>`).join('');document.getElementById('tleg').innerHTML=TL.map(([a,b,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
 }
 </script>
 </article>

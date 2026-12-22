@@ -325,7 +325,7 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 .ab h1{font-size:clamp(40px,6vw,76px);font-weight:700}.sh .sk h3{font-weight:700;font-size:20px}.sh .sk div{background:#f5f5f3;border-radius:22px}
 .xp{list-style:none;padding:0;margin:0}.xp li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
 .xp b{display:block;font-weight:600}.xp span{color:var(--mute)}
-.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
 .sk div{background:var(--panel);border-radius:34px;padding:26px}.sk h3{font-size:24px;margin-bottom:12px}
 @media(max-width:860px){.ab{grid-template-columns:1fr}.sk{grid-template-columns:1fr;gap:10px}.sk div{border-radius:22px;padding:20px;line-height:1.45}.sk h3{font-size:20px;margin-bottom:6px}.xp li{grid-template-columns:1fr;gap:2px}}
 </style>
@@ -390,6 +390,9 @@ const Y0=2019,span=8,pc=y=>((y-Y0)/span*100).toFixed(2)+'%';
 const TL=[[2019.75,2020.25,'DRDO','#1d3c78'],[2020.42,2023,'Accenture','#A100FF'],[2023,2023.5,'BRDG','#1F3864'],[2023.6,2026.4,'M.Sc. UT Arlington','#0064B1'],[2024.42,2024.67,'EDPR','linear-gradient(90deg,#2fd06b,#1fb6d9,#7b5cf0)']];document.getElementById('tseg').innerHTML=TL.map(([a,b,l,c],i)=>`<span style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)});background:${c};top:${i===4?'0':'0'};${i===4?'z-index:2;outline:2px solid #fff':''}" title="${l}">${l}</span>`).join('');document.getElementById('tleg').innerHTML=TL.map(([a,b,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('');
 }
 </script>
+<style>.ph-grid{columns:3 260px;column-gap:16px;margin:18px 0 40px}.ph-grid figure{break-inside:avoid;margin:0 0 16px}.ph-grid img{width:100%;display:block;border-radius:18px}.ph-grid figcaption{font-size:13px;color:var(--mute);margin-top:6px}</style>
+<h2 style="margin-top:50px">Through my lens</h2><p class="mute">Outside work I shoot street, travel and portraits. Same habit as my day job: notice the detail everyone walks past.</p>
+<div class="ph-grid"><figure><img src="photos/manali-bridge.jpg" alt="Snow bridge, Himachal Pradesh" loading="lazy"><figcaption>Snow bridge, Himachal Pradesh</figcaption></figure><figure><img src="photos/main-street.jpg" alt="Main Street corridor, Houston" loading="lazy"><figcaption>Main Street corridor, Houston</figcaption></figure><figure><img src="photos/frame-in-frame.jpg" alt="Frame within a frame, Hyderabad" loading="lazy"><figcaption>Frame within a frame, Hyderabad</figcaption></figure><figure><img src="photos/window-light.jpg" alt="Window light, street portrait" loading="lazy"><figcaption>Window light, street portrait</figcaption></figure><figure><img src="photos/pickle-charcoal.jpg" alt="Pickle and charcoal, Hyderabad" loading="lazy"><figcaption>Pickle and charcoal, Hyderabad</figcaption></figure><figure><img src="photos/red-civic.jpg" alt="Red, in detail" loading="lazy"><figcaption>Red, in detail</figcaption></figure></div>
 </article>
 
 <style>

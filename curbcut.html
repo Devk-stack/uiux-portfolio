@@ -22,6 +22,26 @@ p{margin:0 0 1em;max-width:60ch}a{color:inherit}b,strong{font-weight:600}
 :focus-visible{outline:3px solid var(--bl);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.dsh{background:#fff;border-radius:22px;padding:22px;max-width:1000px;margin:0 auto;font:13px/1.4 Outfit,sans-serif;color:#0d0d10}
+.dsh-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.dsh-h{font-size:26px;font-weight:500;line-height:1.1}.dsh-m{color:#6b6b70;margin-top:4px}
+.dsh-seg{display:flex;background:#efefed;border-radius:22px;padding:3px}.dsh-seg span{border-radius:20px;padding:6px 12px}.dsh-seg .on{background:#0d0d10;color:#fff}
+.dsh-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.dsh-kpi div{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:96px}
+.dsh-kpi span{opacity:.75;font-size:13px;line-height:1.25}.dsh-kpi b{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.dsh-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.dsh-card{background:#f7f7f5;border-radius:18px;padding:16px}
+.dsh-ct{font-weight:600;font-size:14px;margin-bottom:6px}
+.dsh-bar{margin-top:10px}.dsh-bl{display:flex;justify-content:space-between;margin-bottom:5px}.dsh-bl b{font-weight:600}
+.dsh-tr{height:8px;border-radius:6px;background:#e4e4ea}.dsh-tr i{display:block;height:100%;border-radius:6px;background:#1f3dff}
+.dsh-tok{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #e8e8e6}.dsh-tok:first-of-type{border-top:0}
+.dsh-rk{width:24px;height:24px;border-radius:50%;background:#0d0d10;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.dsh-tok code{font:600 13px/1.3 "JetBrains Mono",ui-monospace,monospace;word-break:break-all}.dsh-tok small{display:block;color:#6b6b70;font-size:12px}
+.dsh-tok>b{background:#e4ff4e;border-radius:14px;padding:4px 10px;font-weight:600}
+@media(max-width:700px){.dsh{padding:16px;border-radius:18px}.dsh-h{font-size:22px}.dsh-kpi{gap:8px}.dsh-kpi div{padding:12px;min-height:88px}.dsh-kpi b{font-size:24px}.dsh-kpi span{font-size:12px}.dsh-body{grid-template-columns:1fr}}
+.av{flex:none}
+</style>
 </head>
 <body>
 <style>
@@ -281,12 +301,13 @@ const spec=`<div class="pix"><div class="s topo" style="color:#fff;padding:46px 
 ${[['1','Close','Button','"Close sign-up"'],['2','Title','Heading 1','"Create account"'],['3','Email','Text field','Label: "Email"'],['4','Password','Secure field','Label: "Password"'],['5','Sign up','Button','"Sign up"']].map(([n,a,b,c])=>`<div style="background:rgba(255,255,255,.12);border-radius:14px;padding:9px 11px;margin-top:6px;display:flex;gap:10px;align-items:center"><span style="width:22px;height:22px;border-radius:50%;background:#e4ff4e;color:#0d0d10;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none">${n}</span><div><b>${a}</b> · ${b}<div style="font-size:11.5px;color:#dfe3ff">Reads ${c}</div></div></div>`).join('')}
 <div style="background:#e4ff4e;color:#0d0d10;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12px"><b>Image:</b> marked decorative, hidden from screen readers</div></div></div>`;
 put('phones',ann+spec);
-put('dash',`<div style="background:#fff;border-radius:22px;padding:22px;max-width:1000px;margin:0 auto;font:13px/1.4 Outfit,sans-serif">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><div style="font-size:26px;font-weight:500">Accessibility debt</div><div style="color:#6b6b70">All product areas · sample data</div></div><div style="display:flex;gap:6px"><span style="background:#0d0d10;color:#fff;border-radius:20px;padding:6px 12px">This quarter</span><span style="background:#e4e4e2;border-radius:20px;padding:6px 12px">Last quarter</span></div></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0">${[['Open issues','412','#e4e4e2'],['Fixed in design','68%','#e4ff4e'],['Caused by 3 tokens','57%','#1f3dff']].map(([a,b,c])=>`<div style="background:${c};${c=='#1f3dff'?'color:#fff;':''}border-radius:18px;padding:14px"><div style="opacity:.75">${a}</div><div style="font-size:30px;font-weight:500">${b}</div></div>`).join('')}</div>
-<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px">
-<div><b>Open issues by area</b>${[['Checkout',128],['Onboarding',96],['Search',84],['Profile',62],['Settings',42]].map(([a,v])=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:10px;align-items:center;margin-top:9px"><span>${a}</span><i style="display:block;height:12px;border-radius:8px;background:#1f3dff;width:${v/128*100}%"></i><b>${v}</b></div>`).join('')}</div>
-<div><b>Tokens causing the most issues</b>${[['text/grey-300','1.9:1 on white',141],['icon/ghost','no label default',58],['link/muted','2.8:1',36]].map(([a,b,c])=>`<div style="border:1px solid #ececf0;border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px"><div><b>${a}</b><div style="color:#6b6b70">${b}</div></div><span style="background:#e4ff4e;border-radius:16px;padding:4px 10px;font-weight:600;align-self:center">${c}</span></div>`).join('')}</div></div></div>`);
+put('dash',`<div class="dsh">
+<div class="dsh-top"><div><div class="dsh-h">Accessibility debt</div><div class="dsh-m">All product areas · sample data</div></div><div class="dsh-seg"><span class="on">This quarter</span><span>Last quarter</span></div></div>
+<div class="dsh-kpi">${[['Open issues','412','#efefed',''],['Fixed in design','68%','#e4ff4e',''],['Caused by 3 tokens','57%','#1f3dff','#fff']].map(([a,b,c,f])=>`<div style="background:${c};${f?'color:'+f:''}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+<div class="dsh-body">
+<div class="dsh-card"><div class="dsh-ct">Open issues by area</div>${[['Checkout',128],['Onboarding',96],['Search',84],['Profile',62],['Settings',42]].map(([a,v])=>`<div class="dsh-bar"><div class="dsh-bl"><span>${a}</span><b>${v}</b></div><div class="dsh-tr"><i style="width:${(v/128*100).toFixed(0)}%"></i></div></div>`).join('')}</div>
+<div class="dsh-card"><div class="dsh-ct">Tokens causing the most issues</div>${[['text/grey-300','Contrast 1.9:1 on white',141],['icon/ghost','No label by default',58],['link/muted','Contrast 2.8:1',36]].map(([a,b,c],k)=>`<div class="dsh-tok"><span class="dsh-rk">${k+1}</span><div><code>${a}</code><small>${b}</small></div><b>${c}</b></div>`).join('')}</div>
+</div></div>`);
 }
 </script>
 <script>

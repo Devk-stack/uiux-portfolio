@@ -187,7 +187,7 @@ body.shell{background:#fff}
 .quote blockquote{margin:0;font-size:clamp(32px,4.6vw,62px);font-weight:300;line-height:1.1;max-width:22ch;position:relative;padding-left:clamp(0px,5vw,70px)}
 .quote blockquote::before{content:"\201D";position:absolute;left:0;top:-.1em;font-size:1.4em;font-weight:600;display:var(--q,block)}
 .who{display:flex;gap:14px;align-items:center;margin:28px 0 0 clamp(0px,5vw,70px)}
-.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:18px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:18px}
 .who small{display:block;color:var(--mute)}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:end;padding:50px 0}
 .meta{display:flex;flex-wrap:wrap;gap:24px}.meta div{font-size:15px;color:var(--mute)}.meta span{display:block;margin-top:8px;background:var(--panel);border-radius:40px;padding:12px 20px;color:var(--ink);font-size:16px}
@@ -515,8 +515,8 @@ g2:phone(`${top(ic('back'),ic('more'))}<div class="hi">Study<br>results</div>
 <div class="btn y" style="width:100%;margin-top:10px">Send for approval</div>`),
 g3:phone(`${top(av('MR',B),ic('plus','y'))}<div class="hi">Your<br>queue</div>
 <div class="chips"><span class="chip on">Capacity</span><span class="chip">Security</span><span class="chip">Studies</span></div>
-<div class="cd" style="background:${W}"><small>GW by stage</small><div class="stripes" style="margin-top:12px">${[[.9,B],[1.6,Y],[.7,'#1d1d1f'],[.5,L],[.4,B]].map(([v,c])=>`<i style="height:${v/1.6*100}%;background:${c}"></i>`).join('')}</div><div class="row" style="justify-content:space-between;font-size:10px;color:#77777a;margin-top:6px"><span>Req.</span><span>Study</span><span>Result</span><span>Fac.</span><span>IA</span></div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="cd" style="background:${Y}"><small>In queue</small><div class="big" style="font-size:24px">4.1 GW</div></div><div class="cd" style="background:${L}"><small>Posted</small><div class="big" style="font-size:24px">$38.6M</div></div></div>`),
+<div class="cd" style="background:${W}"><small>GW by stage</small><div class="stripes" style="margin-top:12px">${[[.9,B],[1.6,Y],[.7,'#1d1d1f'],[.5,L],[.4,B]].map(([v,c])=>`<i style="height:${v/1.6*100}%;background:${c}"></i>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:10px;color:#77777a;margin-top:6px"><span>Req.</span><span>Study</span><span>Result</span><span>Fac.</span><span>IA</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="cd" style="background:${Y};margin:0;padding:12px 13px"><small>In queue</small><div class="big" style="font-size:21px;margin-top:4px;white-space:nowrap">4.1 GW</div></div><div class="cd" style="background:${L};margin:0;padding:12px 13px"><small>Posted</small><div class="big" style="font-size:21px;margin-top:4px;white-space:nowrap">$38.6M</div></div></div>`),
 c1:phone(`${top(av('TM',M),ic('search')+ic('bell'))}<div class="hi">Good morning,<br>Tasha</div>
 <div class="cd" style="background:${L}"><small>Past payer deadline</small><div class="big">2</div><div style="margin-top:4px">requests to escalate today</div><span class="ic k" style="position:absolute;top:12px;right:12px">${I.up}</span></div>
 <div class="chips"><span class="chip on">All</span><span class="chip">Need info</span><span class="chip">Waiting</span></div>

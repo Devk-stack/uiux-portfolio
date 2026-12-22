@@ -32,7 +32,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 
 <style>
 /* device kit */
-.mon{width:min(980px,100%);margin:0 auto}
+.mon{width:980px;max-width:none;margin:0 auto}
 .mon .scrn{background:#111;border-radius:22px;padding:12px;box-shadow:0 60px 90px -50px rgba(0,0,0,.6)}
 .mon .stand{width:22%;height:70px;margin:0 auto;background:linear-gradient(90deg,#bdbdbb,#e6e6e4 50%,#bdbdbb);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
 .mon .foot{width:34%;height:10px;margin:0 auto;border-radius:6px;background:#c9c9c7}
@@ -49,6 +49,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 .frm .x{position:absolute;top:28px;right:26px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:14px}
 .hl{position:absolute;border:2px solid var(--bl);border-radius:8px;background:rgba(31,61,255,.06)}
 .hl b{position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:var(--bl);color:#fff;font-size:11px;display:grid;place-items:center}
+.hl b.sd{top:50%;left:-34px;translate:0 -50%}
 .app .panel{background:#fff;border-left:1px solid #e6e6ea;padding:16px}
 .app .panel h4{margin:0 0 2px;font-size:15px;display:flex;align-items:center;gap:8px}
 .issue{border:1px solid #ececf0;border-radius:14px;padding:10px 12px;margin-top:8px}
@@ -62,7 +63,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 .pix{width:300px;aspect-ratio:9/19.5;border-radius:44px;background:#202024;padding:10px;box-shadow:inset 0 0 0 2px #3c3c42,0 50px 80px -44px rgba(0,0,0,.6);flex:none}
 .pix .s{height:100%;border-radius:36px;overflow:hidden;position:relative;font:13px/1.35 Outfit,sans-serif}
 .pix .s::before{content:"";position:absolute;top:14px;left:50%;translate:-50% 0;width:12px;height:12px;border-radius:50%;background:#000;z-index:3}
-@media(max-width:860px){.app{grid-template-columns:1fr}.app .rail{display:none}.app .canvas{min-height:440px}}
+
 </style>
 
 <header class="sheet">
@@ -72,7 +73,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 .cover .chips{position:absolute;top:34px;right:40px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .cover .chips span{background:#fff;border-radius:30px;padding:7px 14px;font-size:14px}
 .mk{width:40px;height:40px;border-radius:12px;background:var(--bl);display:grid;place-items:center}
-@media(max-width:760px){.cover .chips{display:none}.cover{min-height:0;padding-top:24px}.cover .logo{position:static;margin-bottom:18px}.app .canvas{display:none}}
+@media(max-width:760px){.cover .chips{display:none}.cover{min-height:0;padding-top:24px}.cover .logo{position:static;margin-bottom:18px}}
 </style>
 <div class="w"><div class="pnl cover">
 <div class="logo"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Curbcut</div>
@@ -257,7 +258,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 <script>
 {
 const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
-const frame=(pins)=>`<div class="frm"><div class="ph"></div><span class="x" aria-hidden="true">✕</span><div class="t1">Create account</div><div class="t2">Join 2M people planning smarter trips</div><div class="in">Email</div><div class="in">Password</div><div class="bt">Sign up</div>${pins?`<span class="hl" style="top:20px;left:20px;right:20px;height:110px"><b>3</b></span><span class="hl" style="top:22px;right:20px;width:36px;height:36px;border-radius:50%"><b>1</b></span><span class="hl" style="top:168px;left:14px;right:14px;height:22px"><b>2</b></span><span class="hl" style="top:198px;left:14px;right:14px;height:92px"><b>4</b></span>`:''}</div>`;
+const frame=(pins)=>`<div class="frm"><div class="ph"></div><span class="x" aria-hidden="true">✕</span><div class="t1">Create account</div><div class="t2">Join 2M people planning smarter trips</div><div class="in">Email</div><div class="in">Password</div><div class="bt">Sign up</div>${pins?`<span class="hl" style="top:15px;left:14px;right:14px;height:121px"><b>3</b></span><span class="hl" style="top:22px;right:20px;width:36px;height:36px;border-radius:50%"><b>1</b></span><span class="hl" style="top:174px;left:14px;right:14px;height:22px"><b class="sd">2</b></span><span class="hl" style="top:200px;left:14px;right:14px;height:90px"><b class="sd">4</b></span>`:''}</div>`;
 const panel=`<div class="panel"><h4><span class="mk" style="width:24px;height:24px;border-radius:7px"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span>Curbcut</h4><small style="color:#6b6b70">Sign-up screen · 4 issues</small>
 <div class="score"><b>62</b><div>Accessibility score<br><small style="color:#dfe3ff">4 fixes to reach 100</small></div></div>
 <div class="issue"><div class="row"><span class="n">1</span><b>Icon button has no label</b></div><small>Screen readers will say "button".</small><span class="fix">Add label "Close"</span></div>
@@ -287,6 +288,9 @@ put('dash',`<div style="background:#fff;border-radius:22px;padding:22px;max-widt
 <div><b>Open issues by area</b>${[['Checkout',128],['Onboarding',96],['Search',84],['Profile',62],['Settings',42]].map(([a,v])=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:10px;align-items:center;margin-top:9px"><span>${a}</span><i style="display:block;height:12px;border-radius:8px;background:#1f3dff;width:${v/128*100}%"></i><b>${v}</b></div>`).join('')}</div>
 <div><b>Tokens causing the most issues</b>${[['text/grey-300','1.9:1 on white',141],['icon/ghost','no label default',58],['link/muted','2.8:1',36]].map(([a,b,c])=>`<div style="border:1px solid #ececf0;border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;justify-content:space-between;gap:8px"><div><b>${a}</b><div style="color:#6b6b70">${b}</div></div><span style="background:#e4ff4e;border-radius:16px;padding:4px 10px;font-weight:600;align-self:center">${c}</span></div>`).join('')}</div></div></div>`);
 }
+</script>
+<script>
+(()=>{const fitDev=()=>document.querySelectorAll('.lap,.mon').forEach(el=>{const p=el.parentElement,cs=getComputedStyle(p),w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w<=0)return;const W=el.classList.contains('mon')?980:900,z=Math.min(1,w/(W*1.12));el.style.zoom=z});addEventListener('resize',fitDev);addEventListener('load',fitDev);setTimeout(fitDev,0)})();
 </script>
 </body>
 </html>

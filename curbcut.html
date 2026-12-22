@@ -72,7 +72,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 .cover .chips{position:absolute;top:34px;right:40px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .cover .chips span{background:#fff;border-radius:30px;padding:7px 14px;font-size:14px}
 .mk{width:40px;height:40px;border-radius:12px;background:var(--bl);display:grid;place-items:center}
-@media(max-width:760px){.cover .chips{display:none}}
+@media(max-width:760px){.cover .chips{display:none}.cover{min-height:0;padding-top:24px}.cover .logo{position:static;margin-bottom:18px}.app .canvas{display:none}}
 </style>
 <div class="w"><div class="pnl cover">
 <div class="logo"><span class="mk"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Curbcut</div>
@@ -89,13 +89,13 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 .who{display:flex;gap:16px;align-items:center;margin:34px 0 0 40px}
 .av{width:72px;height:72px;border-radius:50%;background:var(--bl);color:var(--li);display:grid;place-items:center;font-size:26px;font-weight:600}
 .who small{display:block;color:var(--mu)}
-.photo{border-radius:46px;aspect-ratio:4/4.6;background:#cfcfcc;display:grid;place-items:end start;padding:22px;font-size:14px;color:#4a4a4f}
+.photo{border-radius:46px;background:#fff;display:grid;gap:12px;padding:26px;font-size:14px;color:#4a4a4f}.photo .cx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:#f4f4f2;border-radius:26px;padding:16px 20px}.photo .cx span{font-size:56px;font-weight:600;line-height:1}.photo .cx em{font-style:normal;font-weight:600;background:var(--li);border-radius:20px;padding:6px 12px;font-size:13px;color:#0d0d10}.photo .cx em.no{background:#0d0d10;color:#fff}.photo p{margin:4px 4px 0;font-size:15px}
 @media(max-width:860px){.req{grid-template-columns:1fr}}
 </style>
 <div class="w"><span class="tag">Problem framing</span>
 <div class="req"><div><blockquote>We keep finding <b>accessibility issues after launch, when they cost the most to fix</b> and the designer has already moved on</blockquote>
 <div class="who"><span class="av">A</span><div><b>Ana R.</b><small>Senior product designer · persona quote, a research hypothesis</small></div></div></div>
-<div class="photo">Photo: from your own shoot or a licensed stock image</div></div></div>
+<div class="photo" role="img" aria-label="The same label in two greys: grey-300 at 1.9:1 fails WCAG AA, grey-600 at 6.4:1 passes"><div class="cx"><span style="color:#bdbdbd">Aa</span><small>text/grey-300 · 1.9:1</small><em class="no">Fails AA</em></div><div class="cx"><span style="color:#5f5f5f">Aa</span><small>text/grey-600 · 6.4:1</small><em>Passes AA</em></div><p>One token swap. Fixed in the file, before handoff.</p></div></div></div>
 </section>
 
 <section class="sheet" style="background:#fff">

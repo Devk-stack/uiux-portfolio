@@ -129,6 +129,51 @@ body.shell{background:#fff}
 
 
 <style>
+/* device + panel kit (restored, iPhone-style frame) */
+.pnl{background:var(--panel);border-radius:44px;position:relative;overflow:hidden}
+.ph{width:290px;aspect-ratio:9/19.5;border-radius:54px;background:linear-gradient(145deg,#5b5d61,#2a2b2e 30%,#1a1b1d 70%,#45474b);padding:11px;box-shadow:inset 0 0 0 1.5px #8a8c90,inset 0 0 0 4px #0d0d0e,0 50px 80px -40px rgba(0,0,0,.55);flex:none;position:relative}
+.ph::before,.ph::after{content:"";position:absolute;width:4px;border-radius:2px;background:#3a3b3e}
+.ph::before{left:-3px;top:22%;height:11%;box-shadow:0 -48px 0 -6px #3a3b3e}
+.ph::after{right:-3px;top:28%;height:15%}
+.scr{height:100%;border-radius:44px;background:#f1f2f2;overflow:hidden;position:relative;padding:54px 16px 26px;font:14px/1.35 Urbanist,sans-serif;color:#1d1d1f}
+.scr::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:96px;height:28px;border-radius:20px;background:#0c0c0d;z-index:2}
+.sb{position:absolute;top:16px;left:30px;right:26px;display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+.tabbar{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:110px;height:5px;border-radius:3px;background:#1d1d1f;opacity:.85}.tabbar i{display:none}
+.tilt{transform:perspective(1600px) rotateX(14deg) rotateY(-16deg) rotateZ(14deg)}
+.tilt2{transform:perspective(1600px) rotateX(10deg) rotateY(18deg) rotateZ(-10deg)}
+.ic{width:40px;height:40px;border-radius:50%;background:#e3e5e5;display:grid;place-items:center;flex:none}
+.ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.ic.k{background:#1d1d1f;color:#fff}.ic.y{background:var(--y)}
+.row{display:flex;gap:8px;align-items:center}
+.hi{font-size:27px;font-weight:300;line-height:1.05;margin:14px 0 12px}
+.chips{display:flex;gap:6px;overflow:hidden;margin:10px 0}
+.chip{border-radius:30px;padding:8px 14px;background:#e3e5e5;font-size:13px;white-space:nowrap}
+.chip.on{background:#1d1d1f;color:#fff}
+.cd{border-radius:24px;padding:14px;margin-top:8px;position:relative}
+.cd .big{font-size:30px;font-weight:300;line-height:1}
+.cd small{display:block;color:#5e5e62;font-size:12px}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:16px;height:6px;border-radius:4px;background:#d0d2d2}.dots i.f{background:#1d1d1f}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;padding:11px 16px;font-weight:600;font-size:13px;background:#1d1d1f;color:#fff}
+.btn.y{background:var(--y);color:#1d1d1f}.btn.o{background:none;border:1px solid #1d1d1f;color:#1d1d1f}
+.stripes{display:flex;gap:4px;align-items:flex-end;height:90px}.stripes i{flex:1;border-radius:6px}
+.hatch{background:repeating-linear-gradient(-60deg,#fff 0 3px,#d6d6d6 3px 5px)}
+.float{position:absolute;border-radius:26px;padding:16px 18px;box-shadow:0 30px 50px -30px rgba(0,0,0,.35);font:14px/1.3 Urbanist,sans-serif;z-index:3}
+.float .big{font-size:28px;font-weight:300}
+/* laptop */
+.lap{width:min(860px,100%);margin:0 auto}
+.lap .lid{background:#1b1b1d;border-radius:22px 22px 0 0;padding:14px 14px 10px}
+.lap .base{height:16px;background:linear-gradient(#cfcfcf,#a9a9a9);border-radius:0 0 18px 18px;width:108%;margin-left:-4%}
+.dsk{color:#1d1d1f;background:#f1f2f2;border-radius:10px;overflow:hidden;font:13px/1.4 Urbanist,sans-serif;display:grid;grid-template-columns:170px minmax(0,1fr);min-height:420px}
+.dsk aside{background:#fff;padding:18px 12px}.dsk aside b{display:block;font-size:17px;margin:0 6px 16px}
+.dsk aside span{display:block;padding:9px 12px;border-radius:20px;margin:2px 0;color:#5e5e62}.dsk aside span.on{background:#1d1d1f;color:#fff}
+.dsk main{padding:18px 20px;min-width:0}
+.dsk table{width:100%;border-collapse:separate;border-spacing:0 6px}
+.dsk td,.dsk th{padding:9px 10px;text-align:left}.dsk th{font-weight:500;color:#77777a;font-size:12px}
+.dsk td{background:#fff}.dsk td:first-child{border-radius:16px 0 0 16px}.dsk td:last-child{border-radius:0 16px 16px 0}
+.tag{border-radius:20px;padding:4px 10px;font-size:12px;white-space:nowrap}
+</style>
+
+<style>
 /* case study modules */
 .cs section{padding:28px 0;overflow-x:clip}
 .cover{height:clamp(480px,62vw,780px);display:flex;align-items:center;justify-content:center;gap:0}
@@ -314,6 +359,38 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 .duo .ds .sb{position:static;display:flex;justify-content:space-between;font-weight:600;font-size:12px;margin-bottom:4px}
 .cover .duo .half{width:240px}.tiltd{transform:perspective(1800px) rotateX(12deg) rotateY(-12deg) rotateZ(6deg)}
 @media(max-width:760px){.duo .half{width:150px}.duo .ds>.in{zoom:.52}.duo .half.solo{width:260px}.duo .half.solo .ds>.in{zoom:.75}}
+</style>
+<style>
+/* phones: one clean device per frame, readable text, no overlaps */
+@media(max-width:760px){
+.float{display:none}
+.ph{width:248px;border-radius:46px;padding:9px}.scr{border-radius:38px;padding:48px 13px 22px;font-size:13px}.scr::before{width:84px;height:24px;top:10px}.sb{top:14px;left:24px;right:22px;font-size:12px}
+.hi{font-size:23px}.cd{border-radius:20px;padding:12px}.cd .big{font-size:26px}.ic{width:34px;height:34px}.ic svg{width:16px;height:16px}
+.cover .ph,.show .ph{scale:1;transform:none;margin:0}
+.cover .ph.tilt2{display:none}
+.show{min-height:0;padding:36px 0}
+.two .pnl{min-height:0!important;padding:36px 0}
+.lap .lid{padding:8px 8px 6px;border-radius:14px 14px 0 0}.lap .base{height:10px}
+.dsk{grid-template-columns:1fr;min-height:0;font-size:12px}.dsk aside,.dsk .hd{display:none}.dsk main{padding:12px}
+.dsk main>div[style*="font-size:28px"]{font-size:20px!important}
+.dsk main>div[style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+.dsk td,.dsk th{padding:7px 6px}.dsk .tag{white-space:normal;display:inline-block}
+.stats{grid-template-columns:1fr!important;gap:18px}.stat{padding-bottom:24px}
+.bigbars{height:150px;gap:4px}
+.barlab{grid-template-columns:1fr!important;gap:10px}.barlab div{display:flex;align-items:baseline;gap:12px}.barlab div b{font-size:30px;min-width:3.2ch}
+.flow{flex-direction:column;align-items:stretch;gap:6px}.node{width:100%;box-sizing:border-box}
+.arrow{width:2px;height:22px;margin-left:30px;background:var(--ink)}.arrow::after{right:auto;top:auto;left:-4px;bottom:-4px;border:5px solid transparent;border-top:7px solid var(--ink);border-left-color:transparent}
+#gridpath .arrow::after{border-top-color:#4cc9f0;border-left-color:transparent}
+#pulse .arrow{height:22px;width:4px}#pulse .arrow::after{left:-3px}
+.title{padding:36px 0 26px}
+.meta{gap:14px}.meta span{padding:10px 16px;font-size:15px}
+.sw{grid-template-columns:1fr 1fr!important}.sw div{height:110px}
+.type .pnl{padding:26px}
+.two .pnl .appicon{scale:.75}
+
+#clearauth .cover>.ph.tilt{display:block;margin-bottom:-120px}
+}
+#gridpath .comp .btn.o{color:var(--ink);border-color:var(--ink)}#gridpath .comp .chip{color:#0b1622}
 </style>
 <article id="gridpath" class="view cs w"></article>
 <article id="clearauth" class="view cs w"></article>
@@ -537,7 +614,7 @@ const solo=(a,cls='')=>`<div class="duo ${cls}"><div class="half solo"><div clas
 function render(id){const PU=id==='pulse';const c=C[id],i=ORDER.indexOf(id),nx=ORDER[(i+1)%3];
 const fl=(cls,st,html)=>`<div class="float ${cls}" style="${st}">${html}</div>`;
 return `
-<section><div class="pnl cover"><div class="ghostT"><b>${c.tag[0]}</b><span>${c.tag[1]}</span></div><div class="mark">${logo(LG[id],c.a)}${c.n}</div>${phone('','',"display:none")}${PU?duo(c.s[1],c.s[0],'tiltd'):S[c.s[1]].replace('class="ph ','class="ph tilt2 ')+S[c.s[0]].replace('class="ph ','class="ph tilt ')}</div></section>
+<section><div class="pnl cover"><div class="ghostT"><b>${c.tag[0]}</b><span>${c.tag[1]}</span></div><div class="mark">${logo(LG[id],c.a)}${c.n}</div>${phone('','',"display:none")}${S[c.s[1]].replace('class="ph ','class="ph tilt2 ')+S[c.s[0]].replace('class="ph ','class="ph tilt ')}</div></section>
 <section class="quote"><blockquote>${c.q[0]}</blockquote><div class="who"><span class="av" style="background:${c.q[3]}">${c.q[1][0]}</span><div><b>${c.q[1]}</b><small>${c.q[2]} · persona quote, a research hypothesis</small></div></div></section>
 <section class="intro"><div>${c.desc.map(p=>`<p>${p}</p>`).join('')}</div><div class="meta"><div>Project<span>${c.n}</span></div><div>Category<span>${c.cat}</span></div><div>Type<span>Self-initiated concept</span></div><div>Year<span>2026</span></div></div></section>
 <section class="two"><div class="pnl"><div class="appicon">${logo(LG[id],c.a).replace('width="26" height="26"','width="110" height="110"').replace('class="logo"','class="logo" style="width:150px;height:150px;border-radius:40px;background:'+c.a+'"')}<span class="badge" style="background:${c.b}">1</span></div></div><div class="pnl" style="padding:30px"><div style="text-align:center"><div class="wordmark">${c.n}</div><p class="mute" style="margin:10px auto 0">${c.ind} · Dev Kandala</p></div></div></section>
@@ -557,9 +634,9 @@ return `
 <p class="mute" style="margin-top:18px;font-size:15px">Dots show how painful each step is today, rated from the research.</p></section>
 <section><div class="title"><h2>Design principles</h2><span class="ring"></span></div><div class="prin">${c.prin.map(([a,b])=>`<div>${a}<small>${b}</small></div>`).join('')}</div></section>
 <section><div class="title"><h2>The product</h2><span class="ring"></span></div>
-<div class="pnl show">${PU?duo(c.s[0],c.s[2],'tiltd'):S[c.s[0]].replace('class="ph ','class="ph tilt ')}${fl('','left:6%;top:16%;background:'+c.a,`<small>${c.fl[0]}</small><div class="big">${c.fl[1]}</div>`)}${fl('','right:6%;bottom:14%;background:#fff;max-width:240px',c.fl[2])}</div>
+<div class="pnl show">${S[c.s[0]].replace('class="ph ','class="ph tilt ')}${fl('','left:6%;top:16%;background:'+c.a,`<small>${c.fl[0]}</small><div class="big">${c.fl[1]}</div>`)}${fl('','right:6%;bottom:14%;background:#fff;max-width:240px',c.fl[2])}</div>
 <div class="cap"><h3>${c.cap[0][0]}</h3><p>${c.cap[0][1]}</p></div>
-<div class="two" style="margin-top:20px"><div class="pnl" style="min-height:700px">${PU?solo(c.s[1]):S[c.s[1]]}</div><div class="pnl" style="min-height:700px;background:${c.b}">${PU?solo(c.s[2]):S[c.s[2]]}</div></div>
+<div class="two" style="margin-top:20px"><div class="pnl" style="min-height:700px">${S[c.s[1]]}</div><div class="pnl" style="min-height:700px;background:${c.b}">${S[c.s[2]]}</div></div>
 <div class="two"><div class="cap"><h3>${c.cap[1][0]}</h3><p>${c.cap[1][1]}</p></div><div class="cap"><h3>${c.cap[2][0]}</h3><p>${c.cap[2][1]}</p></div></div>
 <div class="pnl" style="padding:clamp(24px,5vw,70px) clamp(12px,4vw,60px);margin-top:20px">${D[id]}</div>
 <div class="cap"><h3>${c.cap[3][0]}</h3><p>${c.cap[3][1]}</p></div></section>
@@ -580,7 +657,7 @@ const CS=[
  {h:'baseline.html',n:'Baseline',ind:'Healthcare · Prevention',bg:'#80d0ea',fg:'#13261d',ac:'#13261d',ff:"'Inter Tight',sans-serif",fw:600,stat:'8 in 10',cap:'people with prediabetes don\u2019t know they have it.',d:'A 60-second risk check, a booked test and one swap a day, plus a care-team outreach view built on my own risk model.',tags:['Mobile + watch','Care-team web','CDC data']},
  {h:'#gridpath',n:'GridPath',ind:'Energy · Grid interconnection',bg:'#0b1622',fg:'#e8f0f6',ac:'#c6f432',ff:"'Space Grotesk',sans-serif",fw:600,stat:'5+ years',cap:'median wait in US grid queues, and most projects never get built.',d:'A queue tracker that turns study PDFs and deadlines into one decision workspace for renewable developers.',tags:['Mobile + desktop','B2B','LBNL data']},
  {h:'#clearauth',n:'ClearAuth',ind:'Healthcare · Prior authorization',bg:'#e4f1ec',fg:'#0f3b45',ac:'#ff6b5b',ff:"Fraunces,serif",fw:300,stat:'93%',cap:'of physicians say prior authorization delays care.',d:'A clinic workspace that fills requests from the chart, catches gaps before submission and tracks the CMS decision clocks.',tags:['Mobile + desktop','B2B','AMA + CMS data']},
- {h:'#pulse',n:'Pulse',ind:'Enterprise · PMO',bg:'#ff5a1f',fg:'#111',ac:'#111',ff:"Archivo,sans-serif",fw:900,stat:'~50%',cap:'of project teams build status reports by hand, without real-time KPIs.',d:'A status report that drafts itself from schedule and cost data, and a sponsor view built around decisions.',tags:['Dual-screen + desktop','Enterprise','Wellingtone data']}];
+ {h:'#pulse',n:'Pulse',ind:'Enterprise · PMO',bg:'#ff5a1f',fg:'#111',ac:'#111',ff:"Archivo,sans-serif",fw:900,stat:'~50%',cap:'of project teams build status reports by hand, without real-time KPIs.',d:'A status report that drafts itself from schedule and cost data, and a sponsor view built around decisions.',tags:['Mobile + desktop','Enterprise','Wellingtone data']}];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cover=c=>`<div class="cover2" style="background:${c.bg};color:${c.fg}"><div class="top"><span>${c.n}</span><span style="background:${c.ac};color:${c.bg};border-radius:8px;padding:5px 10px">${c.ind.split(' · ')[0]}</span></div><div><div class="bigstat" style="font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</div><div class="cap2">${c.cap}</div></div></div>`;
 document.getElementById('clist').innerHTML=CS.map(c=>`<a class="cr" href="${c.h}">${cover(c)}<div><div class="eyebrow">${c.ind}</div><h2>${c.n}</h2><div class="meta2">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${c.d}</p><span class="go">Read the case study →</span></div></a>`).join('');

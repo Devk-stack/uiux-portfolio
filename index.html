@@ -6,7 +6,7 @@
 <title>Dev Kandala, consultant, project manager and UX/UI designer</title>
 <meta name="claude:search" content="A product design and UX portfolio in a Behance showcase style: soft grey panels, tilted phone mock-ups, pastel cards and very large light headlines. Three case studies, GridPath for grid interconnection queues, ClearAuth for healthcare prior authorization and Pulse for PMO status reporting, each with sourced research, personas, journey, screens and a style guide.">
 <meta property="og:title" content="Dev Kandala, consultant and project manager">
-<meta property="og:description" content="Strategy consulting and project management, with 17 analytics projects and 5 self-taught UX/UI case studies on industry bottlenecks.">
+<meta property="og:description" content="Strategy consulting and project management, with 18 analytics projects and 5 self-taught UX/UI case studies on industry bottlenecks.">
 <meta property="og:image" content="https://devk-stack.github.io/uiux-portfolio/og.png">
 <meta property="og:url" content="https://devk-stack.github.io/uiux-portfolio/">
 <meta property="og:type" content="website">
@@ -79,7 +79,7 @@ body.shell{background:#fff}
 <div class="mosaic" id="mosaic"></div>
 </section>
 <section class="w entries">
-<a class="entry" href="#projects"><div class="dots"><i style="background:#f1c40f"></i><i style="background:#2e7d5b"></i><i style="background:#c0392b"></i><i style="background:#34495e"></i></div><h2>Projects <small>17</small></h2><p>PMO portfolio health, earned value, executive reporting and commercial analytics on GitHub, plus energy and healthcare data, in Python, SQL, Power BI and Excel.</p><span class="go">Explore projects →</span></a>
+<a class="entry" href="#projects"><div class="dots"><i style="background:#f1c40f"></i><i style="background:#2e7d5b"></i><i style="background:#c0392b"></i><i style="background:#34495e"></i></div><h2>Projects <small>18</small></h2><p>PMO portfolio health, earned value, executive reporting and commercial analytics on GitHub, plus energy and healthcare data, in Python, SQL, Power BI and Excel.</p><span class="go">Explore projects →</span></a>
 <a class="entry" href="#case-studies"><div class="dots"><i style="background:#1f3dff"></i><i style="background:#80d0ea"></i><i style="background:#0b1622"></i><i style="background:#0f3b45"></i><i style="background:#ff5a1f"></i></div><h2>Case studies <small>5</small></h2><p>End-to-end product design on real bottlenecks in design tools, healthcare, energy and project management: research, journeys, product screens, success metrics and test plans.</p><span class="go">Explore case studies →</span></a>
 </section>
 </main>
@@ -122,7 +122,7 @@ body.shell{background:#fff}
 .pc2 .gh{font-size:14px;font-weight:600}
 @media(max-width:980px){.pg{grid-template-columns:1fr 1fr}}@media(max-width:620px){.pg{grid-template-columns:1fr}}
 </style>
-<div class="w ix"><div class="eyebrow">Projects</div><h1>PMO, operations and analytics projects</h1><p>17 public projects on GitHub. Each answers one business question, with the code, an executive summary and a dashboard. Simulated or illustrative data is labelled.</p>
+<div class="w ix"><div class="eyebrow">Projects</div><h1>PMO, operations and analytics projects</h1><p>18 public projects on GitHub. Each answers one business question, with the code, an executive summary and a dashboard. Simulated or illustrative data is labelled.</p>
 <div class="filters" id="filters"></div></div>
 <div class="w pg" id="pgrid"></div>
 </section>
@@ -682,7 +682,7 @@ const CS=[
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cover=c=>`<div class="cover2" style="background:${c.bg};color:${c.fg}"><div class="top"><span>${c.n}</span><span style="background:${c.ac};color:${c.bg};border-radius:8px;padding:5px 10px">${c.ind.split(' · ')[0]}</span></div><div><div class="bigstat" style="font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</div><div class="cap2">${c.cap}</div></div></div>`;
 document.getElementById('clist').innerHTML=CS.map(c=>`<a class="cr" href="${c.h}">${cover(c)}<div><div class="eyebrow">${c.ind}</div><h2>${c.n}</h2><div class="meta2">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${c.d}</p><span class="go">Read the case study →</span></div></a>`).join('');
-document.getElementById('mosaic').innerHTML=CS.map((c,i)=>`<a class="mo${i===0?' big':''}" href="${c.h}" style="background:${c.bg};color:${c.fg}"><span class="k">${c.ind.split(' · ')[0]}</span><span><span class="v" style="display:block;font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</span><span class="n">${c.n}</span></span></a>`).join('')+`<a class="mo" href="#projects" style="background:#fff;color:#111214;border:1.5px solid #e6e6e8"><span class="k">GitHub</span><span><span class="v" style="display:block;font-weight:700">17</span><span class="n">PMO and analytics projects</span></span></a>`;
+document.getElementById('mosaic').innerHTML=CS.map((c,i)=>`<a class="mo${i===0?' big':''}" href="${c.h}" style="background:${c.bg};color:${c.fg}"><span class="k">${c.ind.split(' · ')[0]}</span><span><span class="v" style="display:block;font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</span><span class="n">${c.n}</span></span></a>`).join('')+`<a class="mo" href="#projects" style="background:#fff;color:#111214;border:1.5px solid #e6e6e8"><span class="k">GitHub</span><span><span class="v" style="display:block;font-weight:700">18</span><span class="n">PMO and analytics projects</span></span></a>`;
 const PJ=[
 ['Energy','Fleet-generation-analytics','Where a 50-plant solar and wind fleet loses energy and revenue','5.1M rows of SCADA data.','Python,SQL (DuckDB),Power BI'],
 ['Energy','Solar-OM-analytics','Where a 12-site solar fleet spends its maintenance budget','500k O&M work orders.','Python,SQL (DuckDB),Excel,Power BI'],
@@ -695,6 +695,7 @@ const PJ=[
 ['Healthcare','COVID-hospital-strain','How cases turned into hospital strain','Admissions followed cases by about 9 days; vaccination halved hospital burden per case.','Python'],
 ['Healthcare','COVID-vaccine-rollout','Who supplied the world\u2019s COVID vaccines','Two mRNA makers supplied 87% of 3.5B doses; national income set the pace.','Python'],
 ['Healthcare','Health-spending-vs-outcomes','Does more health spending buy longer lives?','The US spent 2.1x the peer average with 3.6 fewer years of life expectancy.','Python'],
+['PMO & operations','pmo-cost-tool','Which projects are heading over budget?','Combines SAP and department cost files and forecasts each project: $21.5M (5%) over budget, driven by 3 of 6 (simulated).','Python,Excel,Power BI'],
 ['PMO & operations','PMO-portfolio-health','Which projects are in trouble?','52 of 200 projects are red; forecast overrun is $64.4M (simulated).','Python,Earned value'],
 ['PMO & operations','Automated-monthly-reporting','One command, a full monthly board pack','Makes a board deck, Excel workbook and summary for any month.','Python,Automation'],
 ['PMO & operations','AI-use-case-prioritization','Which AI use cases to fund first','The top five carry about $60M of expected net value (illustrative).','Python,Monte Carlo'],

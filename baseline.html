@@ -147,7 +147,7 @@ nav a{text-decoration:none;font-size:15px}nav b{margin-right:auto;font-weight:60
 </style>
 <div class="w"><h2 class="h2">Where risk hides in a normal day</h2>
 <div class="day" id="day"></div>
-<div class="clock"><svg viewBox="-70 -10 540 420" id="clk" role="img" aria-label="24-hour glucose clock: fasting reading 104 in the morning, a peak of 182 after lunch."></svg>
+<div class="clock"><svg viewBox="-70 -10 580 420" id="clk" role="img" aria-label="24-hour glucose clock: fasting reading 104 in the morning, a peak of 182 after lunch."></svg>
 <div><p class="big" style="font-size:clamp(40px,5.4vw,76px)"><span class="q">A fasting check said 104.</span> Lunch sent it to 182.</p>
 <p class="mu" style="margin-top:20px">Sample data in the prototype. A fasting reading of 100–125 is in the prediabetes range, but one number in the morning hides what the rest of the day does.</p></div></div></div>
 </section>
@@ -227,6 +227,7 @@ nav a{text-decoration:none;font-size:15px}nav b{margin-right:auto;font-weight:60
 <p style="margin-top:40px"><a href="index.html#case-studies" style="font-size:clamp(28px,4vw,48px);text-decoration:none">← All case studies</a></p></div>
 </section>
 
+<link rel="stylesheet" href="devices.css?v=1">
 <script>
 {
 const ph=(inner,st='')=>`<div class="ph" style="${st}"><div class="scr"><div class="sb"><span>9:41</span><span>5G ▮</span></div>${inner}<div class="tabbar"><span class="on">Today</span><span>Check</span><span>Plan</span><span>Me</span></div></div></div>`;
@@ -273,8 +274,6 @@ g+=`<text x="200" y="196" text-anchor="middle" font-size="15" fill="#5f7d72" fon
 svg.innerHTML=g;}
 }
 </script>
-<script>
-(()=>{const fitDev=()=>document.querySelectorAll('.lap,.mon').forEach(el=>{const p=el.parentElement,cs=getComputedStyle(p),w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w<=0)return;const W=el.classList.contains('mon')?980:900,z=Math.min(1,w/(W*1.12));el.style.zoom=z});addEventListener('resize',fitDev);addEventListener('load',fitDev);setTimeout(fitDev,0)})();
-</script>
+<script src="devices.js?v=1"></script>
 </body>
 </html>

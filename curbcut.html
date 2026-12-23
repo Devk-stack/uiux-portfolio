@@ -275,6 +275,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 <p class="mu" style="font-size:14px">Self-initiated concept. All people, screens and data in the product are made-up samples.</p>
 <p style="margin-top:40px"><a href="index.html#case-studies" style="font-size:clamp(28px,4vw,48px);text-decoration:none">← All case studies</a></p></div></section>
 
+<link rel="stylesheet" href="devices.css?v=1">
 <script>
 {
 const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
@@ -310,8 +311,6 @@ put('dash',`<div class="dsh">
 </div></div>`);
 }
 </script>
-<script>
-(()=>{const fitDev=()=>document.querySelectorAll('.lap,.mon').forEach(el=>{const p=el.parentElement,cs=getComputedStyle(p),w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w<=0)return;const W=el.classList.contains('mon')?980:900,z=Math.min(1,w/(W*1.12));el.style.zoom=z});addEventListener('resize',fitDev);addEventListener('load',fitDev);setTimeout(fitDev,0)})();
-</script>
+<script src="devices.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,86 @@
+/* Device frames shared by every case study. */
+:root{--ph-w:290px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* iPhone: straight on, slim grey frame, black bezel, side buttons */
+html body .ph:has(.scr),html body .pix{width:var(--ph-w);aspect-ratio:9/19.3;border-radius:52px;padding:13px;background:#000;box-shadow:inset 0 0 0 1px #48494c,inset 0 0 0 6px #727377,inset 0 0 0 7px #38393b;transform:none;position:relative;flex:none}
+html body .ph .scr,html body .ph.nphone .scr,html body .pix .s{border-radius:39px}
+html body .ph .scr::before,html body .ph.nphone .scr::before,html body .pix .s::before{display:none}
+html body .ph:has(.scr)::before,html body .pix::before{content:"";position:absolute;left:-3px;top:20.5%;width:4px;height:25.5%;border-radius:2px 0 0 2px;box-shadow:none;background:linear-gradient(#5a5b5e 0 18.6%,transparent 18.6% 32.6%,#5a5b5e 32.6% 62.3%,transparent 62.3% 70.2%,#5a5b5e 70.2%)}
+html body .ph:has(.scr)::after,html body .pix::after{content:"";position:absolute;right:-3px;top:31%;width:4px;height:12%;border-radius:0 2px 2px 0;background:#5a5b5e}
+html body .ph .sb{top:17px;left:24px;right:22px}
+
+/* covers and product shots: whole phones, never cut off */
+html body .cs .cover{height:auto;min-height:clamp(480px,62vw,780px);padding-top:60px;padding-bottom:60px}
+html body .cs .cover .ph{margin:0 14px}
+html body .cs .show{padding-top:60px;padding-bottom:60px}
+html body .cs .two .pnl{padding-top:50px;padding-bottom:50px}
+#clearauth.cs .cover .ph{margin:0}
+#clearauth.cs .cover{padding-top:100px}
+html body .cover:has(#cv2){padding-top:200px;padding-bottom:60px}
+.scr:has(.tabbar span){padding-left:14px!important;padding-right:14px!important}.scr:has(.tabbar span) .row b,.scr:has(.tabbar span) .row .chip{white-space:nowrap}
+html body .cover:has(#cv2) .ph{margin-bottom:0!important}
+@media(min-width:761px){
+  #gridpath .cover .ph,#pulse .cover .ph{scale:.86;margin:-42px -8px}
+  #pulse .cover{padding-right:2.5%}
+  #gridpath .cover .ghostT{max-width:38%}#gridpath .ghostT b{font-size:clamp(38px,4.7vw,66px)}
+}
+@media(max-width:1000px){html body .float{display:none}}
+@media(min-width:761px) and (max-width:1199px){
+  #gridpath .cover .ph.tilt2,#pulse .cover .ph.tilt2{display:none}
+  #gridpath .cover,#pulse .cover{padding-right:7%}
+  #cv3{display:none}
+}
+@media(min-width:761px) and (max-width:960px){#cv1{display:none}}
+
+/* readable text on GridPath's bright boxes */
+#gridpath{--y:#c6f432}#gridpath .node:not([style*="var(--panel)"]) small,#gridpath .badge{color:#0b1622}
+
+#gridpath .dsk .mute{color:#55636f}
+@media(max-width:360px){nav:not(.sh) .w{gap:12px}nav:not(.sh) a,nav:not(.sh) b{font-size:14px;white-space:nowrap}}
+
+/* phones: every desktop screen gets its own small-screen layout at full size */
+@media(max-width:760px){
+  :root{--ph-w:min(290px,80vw)}
+  html body .cs .cover{min-height:0;padding-bottom:36px}
+  html body .cs .cover .ph,html body .cs .show .ph,html body .cover .ph{scale:1;margin:0}
+  #gridpath.cs .cover,#pulse.cs .cover{padding-top:70px}
+  #clearauth.cs .cover{padding-top:90px;padding-bottom:36px}
+  html body .cover:has(#mon1){padding-bottom:20px}
+  #pulse .prin{padding-bottom:0}#pulse .prin div:last-child{border-bottom:0}
+  html body .cs .show,html body .cs .two .pnl{padding-top:36px;padding-bottom:36px}
+  html body .cover:has(#cv2){padding-top:120px;padding-bottom:40px}
+
+  html body .lap{width:100%;transform:none}
+  html body .lap .base,html body .lap .lid::before{display:none}
+  html body .lap .lid{padding:7px;border-radius:24px;box-shadow:none}
+  html body .dsk,html body .dk{display:block;min-height:0;border-radius:18px;font-size:14px}
+  .dsk aside,.dk aside{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
+  html body .dsk aside b,html body .dk aside b{margin:0;font-size:16px}
+  html body .dsk aside span,html body .dk aside span{display:none}
+  html body .dsk aside span.on,html body .dk aside span.on{display:block;margin:0;padding:7px 13px;font-size:13px}
+  html body .dsk main,html body .dk main{padding:18px 14px 16px}
+  .dsk main>div:first-child,.dk main>div:first-child{font-size:24px!important;line-height:1.15;margin-bottom:4px}
+  .dsk main>div[style*="repeat(4"],.dk main>div[style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
+  .dsk small,.dk small{font-size:12.5px}
+  .dsk table,.dsk tbody,.dk table,.dk tbody{display:block}
+  .dsk tr:has(th){display:none}
+  .dsk tr,.dk tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border-radius:16px;padding:13px 14px;margin-top:8px}
+  .dsk tr td,.dk tr td{display:block;padding:0!important;background:none!important;border-radius:0!important}
+  .dsk tr td:first-child,.dk tr td:first-child{flex:1 1 100%;font-size:15px}
+  .dsk .dots{margin:0}
+  #gridpath .dsk td:nth-child(3)::after{content:" MW"}
+  #gridpath .dsk td:nth-child(6)::after{content:" at risk"}
+
+  html body .mon{width:100%;transform:none}
+  .mon .stand,.mon .foot,.mon .app .rail{display:none}
+  .mon .scrn{padding:7px;border-radius:24px;box-shadow:none}
+  .mon .app{display:block;min-height:0;border-radius:18px;font-size:14px}
+  .mon .app .canvas{padding:26px 10px 26px 24px}
+  .mon .frm{width:min(250px,100%)}
+  .mon .frm .t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dt{display:none}
+  .mon .app .panel{border-left:0;padding:18px 14px}
+  .mon .issue small{font-size:13px}
+  .mon .fix{font-size:13px;padding:7px 13px}
+}

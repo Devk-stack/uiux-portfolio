@@ -211,7 +211,7 @@ body.shell{background:#fff}
 .bigbars i{flex:1;border-radius:30px}
 .barlab{display:grid;gap:12px;margin-top:22px;overflow-wrap:anywhere;font-size:15px}
 .barlab div b{display:block;font-size:clamp(34px,4vw,50px);font-weight:300;line-height:1}
-.barlab .key{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:middle;flex:none}#clearauth .barlab .key{border-radius:50%}#pulse .barlab .key{border-radius:0;outline:1.5px solid #111}
+.barlab .key{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:middle;flex:none}#clearauth .barlab .key{border-radius:50%}#pulse .barlab .key{border-radius:0;outline:1.5px solid #241a4a}
 .ps{position:relative;height:clamp(300px,36vw,440px);margin:20px 0}
 .ps svg{position:absolute;inset:0;width:100%;height:100%}
 .ps .l,.ps .r{position:absolute;top:0;max-width:34ch}.ps .r{right:0;text-align:right}
@@ -316,36 +316,37 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 #clearauth .two .pnl:nth-child(2){background:#ffe3de}
 
 /* Pulse: Swiss report */
-#pulse{--bg:#f2efe8;--ink:#111;--mute:#55524c;--panel:#fff;--line:#111;font-family:"Archivo",sans-serif}
+#pulse{--bg:#f7f5fd;--ink:#241a4a;--mute:#5c5478;--panel:#fff;--line:#241a4a;font-family:"Archivo",sans-serif}
 #pulse h1,#pulse h2,#pulse h3,#pulse .wordmark,#pulse .quote blockquote,#pulse .stat b,#pulse .barlab b,#pulse .prin div,#pulse .type .aa{font-family:"Archivo",sans-serif;font-stretch:72%;font-weight:800;letter-spacing:-.01em}
-#pulse .pnl{border-radius:0;border:2px solid #111}
-#pulse .title{font-size:clamp(56px,10vw,150px);line-height:.88;border-top:6px solid #111;padding-top:24px;align-items:flex-start}
-#pulse .ring{border:0;border-radius:0;width:46px;height:46px;background:#ff5a1f}
+#pulse .pnl{border-radius:0;border:2px solid #241a4a}
+#pulse .title{font-size:clamp(56px,10vw,150px);line-height:.88;border-top:6px solid #241a4a;padding-top:24px;align-items:flex-start}
+#pulse .ring{border:0;border-radius:0;width:46px;height:46px;background:#ffc24b}
 #pulse .quote blockquote{font-size:clamp(40px,6vw,86px);line-height:.95;max-width:16ch;padding-left:0}#pulse .quote blockquote::before{display:none}
 #pulse .who{margin-left:0}#pulse .av{border-radius:0}
-#pulse .stats{gap:0;border:2px solid #111}
-#pulse .stat{border-left:0;border-right:2px solid #111;padding:24px 20px 40px}#pulse .stat:last-child{border-right:0}#pulse .stat::before{display:none}
+#pulse .stats{gap:0;border:2px solid #241a4a}
+#pulse .stat{border-left:0;border-right:2px solid #241a4a;padding:24px 20px 40px}#pulse .stat:last-child{border-right:0}#pulse .stat::before{display:none}
 #pulse .stat b{font-size:clamp(56px,6.5vw,96px)}
-#pulse .stat:first-child{background:#ff5a1f}#pulse .stat:first-child p{color:#111}
+#pulse .stat:first-child{background:#d6ccfa}#pulse .stat:first-child p{color:#241a4a}
 #pulse .bigbars i{border-radius:0}
-#pulse .meta span{border-radius:0;background:#fff;border:2px solid #111}
-#pulse .pers{border-radius:0;background:#fff;border:2px solid #111}#pulse .pers .av{border-radius:0}#pulse .pers li{border-color:#111}
-#pulse .node{border-radius:0;border:2px solid #111}
+#pulse .meta span{border-radius:0;background:#fff;border:2px solid #241a4a}
+#pulse .pers{border-radius:0;background:#fff;border:2px solid #241a4a}#pulse .pers .av{border-radius:0}#pulse .pers li{border-color:#241a4a}
+#pulse .node{border-radius:0;border:2px solid #241a4a}
 #pulse .arrow{height:4px}
-#pulse .prin{gap:0;border:2px solid #111}#pulse .prin div{padding:28px;border-right:2px solid #111}#pulse .prin div:last-child{border-right:0}#pulse .prin div::before{display:none}
-#pulse table.val td,#pulse table.val th{border-color:#111}
-#pulse .sw div{border-radius:0;border:2px solid #111}
-#pulse .cover{justify-content:flex-end;padding-right:6%;background:#fff}
-#pulse .cover .ghostT{display:block;position:absolute;left:0;top:0;bottom:0;width:48%;background:#ff5a1f;padding:clamp(24px,4vw,54px);z-index:1;display:flex;flex-direction:column;justify-content:flex-end;border-right:2px solid #111}
+#pulse .prin{gap:0;border:2px solid #241a4a}#pulse .prin div{padding:28px;border-right:2px solid #241a4a}#pulse .prin div:last-child{border-right:0}#pulse .prin div::before{display:none}
+#pulse table.val td,#pulse table.val th{border-color:#241a4a}
+#pulse .sw div{border-radius:0;border:2px solid #241a4a}
+#pulse .cover{justify-content:flex-end;padding-right:6%;background:#ece6ff}
+#pulse .cover .ghostT{display:block;position:absolute;left:0;top:0;bottom:0;width:48%;background:#3a2a78;color:#fff;padding:clamp(24px,4vw,54px);z-index:1;display:flex;flex-direction:column;justify-content:flex-end;border-right:2px solid #241a4a}
 #pulse .ghostT b{font-family:"Archivo";font-stretch:70%;font-weight:900;font-size:clamp(80px,11vw,170px);line-height:.85;padding-right:12px}
 #pulse .ghostT span{font-size:clamp(18px,1.8vw,24px);max-width:22ch;margin-top:14px;font-weight:600}
-#pulse .cover .mark{z-index:2}
+#pulse .cover .mark{z-index:2;color:#fff}
+#pulse .chip.on,#pulse .btn:not(.y):not(.o),#pulse .ic.k,#pulse .dsk aside span.on{background:#241a4a}#pulse .btn.o{border-color:#241a4a;color:#241a4a}#pulse .cd small,#pulse .dsk main small{color:#4a4263!important}
 
 #pulse .scr,#pulse .float,#pulse .dsk{font-family:"Archivo",sans-serif}
-#pulse .float{border-radius:0;border:2px solid #111;box-shadow:8px 8px 0 #111}
-#pulse .two .pnl:nth-child(2){background:#ff5a1f}#pulse .two .pnl:nth-child(2) .mute{color:#111}
-#pulse .appicon{border-radius:0;border:2px solid #111;box-shadow:10px 10px 0 #111}
-@media(max-width:760px){#gridpath .cover .ghostT,#pulse .cover .ghostT{position:static;max-width:none;width:auto;translate:none;padding:24px}#gridpath .cover,#pulse .cover{flex-direction:column;height:auto;padding:70px 0 0;align-items:stretch}#gridpath .cover .ph,#pulse .cover .ph{align-self:center}#clearauth .stats{grid-template-columns:1fr}#pulse .prin div{border-right:0;border-bottom:2px solid #111}#pulse .stat{border-right:0;border-bottom:2px solid #111}}
+#pulse .float{border-radius:0;border:2px solid #241a4a;box-shadow:8px 8px 0 #241a4a}
+#pulse .two .pnl:nth-child(2){background:#d6ccfa}#pulse .two .pnl:nth-child(2) .mute{color:#241a4a}
+#pulse .appicon{border-radius:0;border:2px solid #241a4a;box-shadow:10px 10px 0 #241a4a}
+@media(max-width:760px){#gridpath .cover .ghostT,#pulse .cover .ghostT{position:static;max-width:none;width:auto;translate:none;padding:24px}#gridpath .cover,#pulse .cover{flex-direction:column;height:auto;padding:70px 0 0;align-items:stretch}#gridpath .cover .ph,#pulse .cover .ph{align-self:center}#clearauth .stats{grid-template-columns:1fr}#pulse .prin div{border-right:0;border-bottom:2px solid #241a4a}#pulse .stat{border-right:0;border-bottom:2px solid #241a4a}}
 </style>
 
 <style>
@@ -403,7 +404,9 @@ ol.src{color:var(--mute);font-size:15px;padding-left:20px}
 #gridpath .node[style*="var(--panel)"] i[style*="#0d1b2a"]{background:#e8f0f6!important}
 .comp .chip:not(.on){box-shadow:inset 0 0 0 1.5px currentColor}
 
+@media(max-width:760px){#pulse .cover{background:#3a2a78}#pulse .cover .ghostT{border-right:0}}
 </style>
+<link rel="stylesheet" href="devices.css?v=1">
 <article id="gridpath" class="view cs w"></article>
 <article id="clearauth" class="view cs w"></article>
 <article id="pulse" class="view cs w"></article>
@@ -584,7 +587,7 @@ gridpath:{tag:['Clear the queue before it clears you.','Grid interconnection tra
  pers:[['Maya','Interconnection manager','MR',B,['30+ queue positions in four grid operators','Checks every portal by hand each week','Reads study PDFs to find one number: upgrade cost'],'I find out a decision window opened when someone forwards me an email.'],['Raj','VP of development','RK',Y,['Owns the go/no-go call and the capital at risk','Gets the picture through slides built the night before','Worries most about money nobody told him was exposed'],'Tell me what is due this month and what it costs us to say no.']],
  flow:[['Request','deposit + site control',0],['Wait','months of silence',2],['Results','200-page PDF',3],['Decide','short window, money at stake',3],['Agreement','facilities study, IA',1]],
  prin:[['Deadlines before projects','The board sorts by the next decision date, because that is where the risk lives.'],['Every number shows its source','Each extracted cost links to the page of the study it came from.'],['Recommend, never decide','Both paths get equal weight; land, offtake and strategy stay with people.']],
- cap:[['Home','Opens on the nearest decision, not a list of projects. Stage dots read the same across ERCOT, MISO, SPP and PJM.'],['Study results','The new upgrade cost is set against the last estimate, and proceed and withdraw are priced side by side.'],['Your queue','Capacity and security posted, by stage, so leadership stops asking for a deck.'],['Portfolio board (desktop)','The team view for the weekly review: every position, its next deadline and the deposit at risk.']],
+ cap:[['Home','Opens on the nearest decision, not a list of projects. Stage dots read the same across ERCOT, MISO, SPP and PJM.'],['Study results','The new upgrade cost is set against the last estimate, and proceed and withdraw are priced side by side.'],['Your queue','Capacity and security posted, by stage, so leadership stops asking for a deck.'],['Portfolio board<span class="dt"> (desktop)</span>','The team view for the weekly review: every position, its next deadline and the deposit at risk.']],
  sw:[['Signal yellow',Y],['Grid blue',B],['Study lilac',L],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
  val:[['Is the deadline the right organising idea?','6–8 interviews with interconnection and development staff','Most rank a missed or late decision as a top-3 risk'],['Can a VP make the call from the results screen?','Moderated usability test, 5 users, timed','Proceed vs withdraw read correctly in under 60 seconds'],['Does it replace the spreadsheet?','Two-week diary study with one team','Master spreadsheet not opened during the study']],
  src:[['LBNL, Queued Up 2026 edition','https://emp.lbl.gov/queues'],['APPA summary of Queued Up 2026 and FERC 2023 reforms','https://www.publicpower.org/node/30574']],
@@ -600,7 +603,7 @@ clearauth:{tag:['Care shouldn\u2019t wait on paperwork.','Prior authorization wo
  pers:[['Tasha','Prior authorization coordinator','TM',M,['Works across six payer portals, fax and phone','Re-types data that already sits in the chart','Learns a request was incomplete only when it returns'],'Half my day is finding out what this payer wants this month.'],['Carlos','Patient, specialty medication','C',P,['Doesn\u2019t know who is waiting on whom','Calls the clinic, which calls the plan','Thinks about stopping treatment as the wait drags on'],'Nobody can tell me if it\u2019s approved or just lost.']],
  flow:[['Order','is approval needed?',1],['Gather','re-typing the chart',3],['Submit','portal or fax',2],['Wait','no status, phone calls',3],['Denied','appeal from scratch',3]],
  prin:[['Separate our work from theirs','"Need info from us" and "waiting on the plan" never share a list.'],['Guide, never block','The checklist warns before submission but clinical urgency can always override it.'],['Minimum detail for patients','Status texts name the request and the dates, never the diagnosis.']],
- cap:[['Worklist','Requests ordered by time left on the plan\u2019s decision clock, with overdue plans ready to escalate.'],['Request builder','The plan\u2019s rules become a checklist filled from the chart; the one gap is the loudest thing on screen.'],['Patient status','A plain tracker with the date the plan should decide by, replacing the phone call.'],['Clinic worklist (desktop)','The coordinator\u2019s full queue, split by who owes the next step.']],
+ cap:[['Worklist','Requests ordered by time left on the plan\u2019s decision clock, with overdue plans ready to escalate.'],['Request builder','The plan\u2019s rules become a checklist filled from the chart; the one gap is the loudest thing on screen.'],['Patient status','A plain tracker with the date the plan should decide by, replacing the phone call.'],['Clinic worklist<span class="dt"> (desktop)</span>','The coordinator\u2019s full queue, split by who owes the next step.']],
  sw:[['Care mint',M],['Calm lilac',L],['Alert peach',P],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
  val:[['Where does coordinator time really go?','Contextual inquiry: shadow 3–4 coordinators','Time-on-task baseline for gather, submit and follow-up'],['Does the checklist catch real gaps?','Replay 30 past returned requests','Most returned requests would have been flagged first'],['Is the worklist clear at a glance?','5-second test plus usability test, 5 users','Users name the most urgent request and why']],
  src:[['AMA: It is time to make prior authorization reform a reality (2024 survey)','https://www.ama-assn.org/about/leadership/it-time-make-prior-authorization-reform-reality'],['AJMC: AMA survey highlights growing burden of prior authorization','https://www.ajmc.com/view/ama-survey-highlights-growing-burden-of-prior-authorization-on-physicians-patients'],['CMS: Prior Authorization API and final rule CMS-0057-F','https://www.cms.gov/prior-authorization-api']],
@@ -616,7 +619,7 @@ pulse:{tag:['~50%','of project teams build status reports by hand, without real-
  pers:[['Priya','Project manager','PS',L,['Runs four projects at once','Spends Thursday afternoon filling the status template','Writes the same update three times for three audiences'],'By the time the report is done, the numbers are a week old.'],['Dan','Portfolio sponsor','DK',Y,['Oversees 12 projects, 15 minutes per review','Sees green, green, green, then suddenly red','Searches slides for what needs his decision'],'Just tell me what needs me this week.']],
  flow:[['Collect','chasing numbers',3],['Judge','colour by feel',2],['Format','template to deck',2],['Review','every project, every week',2],['Act','decisions lost in notes',1]],
  prin:[['Rules over feelings','Status colours come from agreed thresholds, so amber means the same on every project.'],['Draft, never publish on its own','Automation does the copying; the project manager always signs off.'],['Decisions are the unit','The sponsor view is built around decisions, because that is what a review is for.']],
- cap:[['Draft ready','The draft is waiting at 6 am. One metric moved, so Pulse asks one question with likely answers.'],['Decisions for the sponsor','Each decision shows the cost of not deciding, in a 15-minute review.'],['Portfolio pulse','Twelve projects at a glance; only the changes are spelled out.'],['Status draft (desktop)','The full draft with its rule shown, so nobody argues about the colour.']],
+ cap:[['Draft ready','The draft is waiting at 6 am. One metric moved, so Pulse asks one question with likely answers.'],['Decisions for the sponsor','Each decision shows the cost of not deciding, in a 15-minute review.'],['Portfolio pulse','Twelve projects at a glance; only the changes are spelled out.'],['Status draft<span class="dt"> (desktop)</span>','The full draft with its rule shown, so nobody argues about the colour.']],
  sw:[['Review lilac',L],['Amber yellow',Y],['Steady mint',M],['Ink','#1d1d1f','#fff'],['Base','#f1f2f2']],
  val:[['How long does reporting take today?','Time study, 5 PMs, two cycles','Baseline hours per report, by step'],['Will PMs trust a drafted status?','PMs review drafts built from their own past data','Most auto-filled lines accepted without edits'],['Does the sponsor view speed up reviews?','A/B a real review: deck vs Pulse','Shorter meeting, every decision recorded']],
  src:[['Wellingtone, State of Project Management 2024','https://wellingtone.co.uk/wp-content/uploads/2024/02/The-State-of-PM.pdf'],['Wellingtone, State of Project Management 2026 press release','https://pmworldlibrary.net/wp-content/uploads/2026/03/260316-Wellingtone-state-of-PM-2026-press-release.pdf'],['PMI Pulse of the Profession 2013, via summary','https://www.usecarly.com/blog/project-management-statistics/']],
@@ -625,7 +628,7 @@ pulse:{tag:['~50%','of project teams build status reports by hand, without real-
 const ORDER=['gridpath','clearauth','pulse'];
 const PAL={gridpath:{'#f4f36d':'#c6f432','#c3d7dc':'#a8e4f7','#d9d5f3':'#b7c0ff','#cfe9dc':'#8ff0c9','#f5d3c4':'#ffb199','#1d1d1f':'#0d1b2a'},
 clearauth:{'#f4f36d':'#ffd9a8','#c3d7dc':'#bfe3dc','#d9d5f3':'#ffd5cf','#cfe9dc':'#cdebe3','#f5d3c4':'#ff9d8f','#1d1d1f':'#0f3b45'},
-pulse:{'#f4f36d':'#ff5a1f','#c3d7dc':'#e4ded2','#d9d5f3':'#ffd2bf','#cfe9dc':'#d6e6c3','#f5d3c4':'#ff8a5c','#1d1d1f':'#111111'}};
+pulse:{'#f4f36d':'#ffc24b','#c3d7dc':'#e6e0f8','#d9d5f3':'#d6ccfa','#cfe9dc':'#c8ecd8','#f5d3c4':'#ff9f8a','#1d1d1f':'#241a4a'}};
 const recol=(id,h)=>{const m=PAL[id];if(id==='gridpath')h=h.replace(/class="ph /g,'class="ph nphone ');return h.replace(/#(f4f36d|c3d7dc|d9d5f3|cfe9dc|f5d3c4|1d1d1f)\b/gi,x=>m[x.toLowerCase()]||x)};
 
 const painDots=n=>`<span style="display:inline-flex;gap:3px;margin-left:8px">${[1,2,3].map(i=>`<i style="width:7px;height:7px;border-radius:50%;background:${i<=n?'#1d1d1f':'#c9c9c9'}"></i>`).join('')}</span>`;
@@ -679,7 +682,7 @@ const CS=[
  {h:'baseline.html',n:'Baseline',ind:'Healthcare · Prevention',bg:'#80d0ea',fg:'#13261d',ac:'#13261d',ff:"'Inter Tight',sans-serif",fw:600,stat:'8 in 10',cap:'people with prediabetes don\u2019t know they have it.',d:'A 60-second risk check, a booked test and one swap a day, plus a care-team outreach view built on my own risk model.',tags:['Mobile + watch','Care-team web','CDC data']},
  {h:'#gridpath',n:'GridPath',ind:'Energy · Grid interconnection',bg:'#0b1622',fg:'#e8f0f6',ac:'#c6f432',ff:"'Space Grotesk',sans-serif",fw:600,stat:'5+ years',cap:'median wait in US grid queues, and most projects never get built.',d:'A queue tracker that turns study PDFs and deadlines into one decision workspace for renewable developers.',tags:['Mobile + desktop','B2B','LBNL data']},
  {h:'#clearauth',n:'ClearAuth',ind:'Healthcare · Prior authorization',bg:'#e4f1ec',fg:'#0f3b45',ac:'#ff6b5b',ff:"Fraunces,serif",fw:300,stat:'93%',cap:'of physicians say prior authorization delays care.',d:'A clinic workspace that fills requests from the chart, catches gaps before submission and tracks the CMS decision clocks.',tags:['Mobile + desktop','B2B','AMA + CMS data']},
- {h:'#pulse',n:'Pulse',ind:'Enterprise · PMO',bg:'#ff5a1f',fg:'#111',ac:'#111',ff:"Archivo,sans-serif",fw:900,stat:'~50%',cap:'of project teams build status reports by hand, without real-time KPIs.',d:'A status report that drafts itself from schedule and cost data, and a sponsor view built around decisions.',tags:['Mobile + desktop','Enterprise','Wellingtone data']}];
+ {h:'#pulse',n:'Pulse',ind:'Enterprise · PMO',bg:'#3a2a78',fg:'#fff',ac:'#ffc24b',ff:"Archivo,sans-serif",fw:900,stat:'~50%',cap:'of project teams build status reports by hand, without real-time KPIs.',d:'A status report that drafts itself from schedule and cost data, and a sponsor view built around decisions.',tags:['Mobile + desktop','Enterprise','Wellingtone data']}];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cover=c=>`<div class="cover2" style="background:${c.bg};color:${c.fg}"><div class="top"><span>${c.n}</span><span style="background:${c.ac};color:${c.bg};border-radius:8px;padding:5px 10px">${c.ind.split(' · ')[0]}</span></div><div><div class="bigstat" style="font-family:${c.ff};font-weight:${c.fw}${c.n==='Pulse'?';font-stretch:70%':''}">${c.stat}</div><div class="cap2">${c.cap}</div></div></div>`;
 document.getElementById('clist').innerHTML=CS.map(c=>`<a class="cr" href="${c.h}">${cover(c)}<div><div class="eyebrow">${c.ind}</div><h2>${c.n}</h2><div class="meta2">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><p>${c.d}</p><span class="go">Read the case study →</span></div></a>`).join('');
@@ -713,13 +716,12 @@ document.getElementById('filters').addEventListener('click',e=>{const b=e.target
 const views=[...document.querySelectorAll('.view')];
 function route(){const h=location.hash.slice(1),v=views.find(x=>x.id===h)||views[0];views.forEach(x=>x.style.display=x===v?'block':'none');const key=v.classList.contains('cs')?'case-studies':v.id;document.querySelectorAll('nav a.t').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+key));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
-const fitDev=()=>document.querySelectorAll('.lap,.mon').forEach(el=>{const p=el.parentElement,cs=getComputedStyle(p),w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(w<=0)return;const W=el.classList.contains('mon')?980:860,z=Math.min(1,w/(W*1.12));el.style.zoom=z;el.style.marginLeft=el.style.marginRight='auto'});
-addEventListener('resize',fitDev);addEventListener('hashchange',()=>setTimeout(fitDev,0));setTimeout(fitDev,0);
 (()=>{const g=document.querySelector('.ph-grid'),d=document.getElementById('phDots');if(!g||!d)return;const f=[...g.querySelectorAll('figure')];
 d.innerHTML=f.map((x,i)=>`<button type="button" aria-label="Photo ${i+1} of ${f.length}"></button>`).join('');const b=[...d.children];
 const cur=()=>{const c=g.scrollLeft+g.clientWidth/2;let k=0,best=1e9;f.forEach((x,i)=>{const m=x.offsetLeft+x.offsetWidth/2-g.offsetLeft,dd=Math.abs(m-c);if(dd<best){best=dd;k=i}});b.forEach((x,i)=>x.toggleAttribute('aria-current',i===k))};
 g.addEventListener('scroll',()=>requestAnimationFrame(cur),{passive:true});b.forEach((x,i)=>x.addEventListener('click',()=>f[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));cur()})();
 }
 </script>
+<script src="devices.js?v=1"></script>
 </body>
 </html>

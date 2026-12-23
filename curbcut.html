@@ -275,7 +275,7 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:58px}nav a{text-decor
 <p class="mu" style="font-size:14px">Self-initiated concept. All people, screens and data in the product are made-up samples.</p>
 <p style="margin-top:40px"><a href="index.html#case-studies" style="font-size:clamp(28px,4vw,48px);text-decoration:none">← All case studies</a></p></div></section>
 
-<link rel="stylesheet" href="devices.css?v=1">
+<link rel="stylesheet" href="devices.css?v=2">
 <script>
 {
 const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
@@ -287,7 +287,12 @@ const panel=`<div class="panel"><h4><span class="mk" style="width:24px;height:24
 <div class="issue"><div class="row"><span class="n">3</span><b>Image needs alt text or "decorative"</b></div><span class="fix">Mark decorative</span></div>
 <div class="issue"><div class="row"><span class="n">4</span><b>Inputs use placeholder as label</b></div><span class="fix">Add visible labels</span></div></div>`;
 const app=pins=>`<div class="app"><div class="rail"><i class="on"></i><i></i><i></i><i></i></div><div class="canvas">${frame(pins)}</div>${panel}</div>`;
-const mon=h=>`<div class="mon"><div class="scrn">${h}</div><div class="stand"></div><div class="foot"></div></div>`;
+const pn=(n,s='')=>`<b class="pn" style="${s}">${n}</b>`;
+const mobi=`<div class="pix mobi"><div class="s"><div class="sb"><span>9:41</span><span>5G ▮</span></div><div class="mh"><span class="mk" style="width:28px;height:28px;border-radius:9px"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 17h6l6-10h6" stroke="#e4ff4e" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span><b>Curbcut</b><span class="sc">Score 62</span></div>
+<div class="pv"><div class="im">${pn(3,'left:-7px;top:-7px')}<span>✕</span>${pn(1,'right:-7px;top:-7px')}</div><strong>Create account</strong><div class="gr">Join 2M people planning trips${pn(2,'right:-7px;top:-4px')}</div><div class="fd"><i>Email</i><i>Password</i>${pn(4,'right:-7px;bottom:-7px')}</div></div>
+<div class="lt">4 fixes to reach 100</div>
+${[['Button has no label','Add label'],['Low contrast, 1.9:1','Swap token'],['Image has no alt text','Decorative'],['Inputs have no labels','Add labels']].map(([x,y],i)=>`<div class="is">${pn(i+1)}<span>${x}</span><em>${y}</em></div>`).join('')}</div></div>`;
+const mon=h=>`<div class="mon"><div class="scrn">${h}</div><div class="stand"></div><div class="foot"></div>${mobi}</div>`;
 put('mon1',mon(app(true)).replace('<div class="mon">','<div class="mon" style="margin-bottom:-2px">'));
 put('mon2',mon(app(true)));
 const ann=`<div class="pix"><div class="s" style="background:#fff;padding:46px 16px 16px">

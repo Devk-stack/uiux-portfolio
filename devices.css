@@ -39,6 +39,19 @@ html body .cover:has(#cv2) .ph{margin-bottom:0!important}
 #gridpath .dsk .mute{color:#55636f}
 @media(max-width:360px){nav:not(.sh) .w{gap:12px}nav:not(.sh) a,nav:not(.sh) b{font-size:14px;white-space:nowrap}}
 
+.mobi{display:none}
+.mobi .s{background:#fff;color:#0d0d10;padding:42px 13px 14px;font:12.5px/1.35 Outfit,sans-serif}
+.mobi .sb{position:absolute;top:15px;left:24px;right:22px;display:flex;justify-content:space-between;font-weight:600;font-size:12px}
+.mobi .mh{display:flex;align-items:center;gap:8px;padding:0 5px;font-size:15px}.mobi .sc{margin-left:auto;background:#1f3dff;color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600}
+.mobi .pn{position:absolute;width:20px;height:20px;border-radius:50%;background:#1f3dff;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600;flex:none}
+.mobi .pv{background:#ececee;border-radius:22px;padding:18px 20px;margin:14px 0}
+.mobi .pv>*{position:relative}
+.mobi .im{height:64px;border-radius:12px;background:linear-gradient(135deg,#c9d2ff,#ffe0f0)}.mobi .im span{position:absolute;right:12px;top:20px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px}
+.mobi strong{display:block;font-size:17px;margin:10px 0 1px}.mobi .gr{color:#a9a9af;font-size:12px;white-space:nowrap}
+.mobi .fd{display:grid;gap:6px;margin-top:9px}.mobi .fd i{font-style:normal;background:#fff;border:1px solid #dcdce1;border-radius:10px;padding:7px 10px;color:#a9a9af;font-size:12px}
+.mobi .lt{font-weight:600;font-size:14px;margin:0 5px 4px}
+.mobi .is{display:flex;align-items:center;gap:8px;padding:11px 5px;border-top:1px solid #ececf0}.mobi .is .pn{position:static}.mobi .is span{flex:1;font-size:12px;line-height:1.25}.mobi .is em{font-style:normal;font-weight:600;font-size:11px;background:#e4ff4e;border-radius:20px;padding:5px 9px;white-space:nowrap}
+
 /* phones: every desktop screen gets its own small-screen layout at full size */
 @media(max-width:760px){
   :root{--ph-w:min(290px,80vw)}
@@ -51,36 +64,49 @@ html body .cover:has(#cv2) .ph{margin-bottom:0!important}
   html body .cs .show,html body .cs .two .pnl{padding-top:36px;padding-bottom:36px}
   html body .cover:has(#cv2){padding-top:120px;padding-bottom:40px}
 
-  html body .lap{width:100%;transform:none}
+  /* the laptop becomes the same iPhone, with one screen of content */
+  html body .lap{width:var(--ph-w);transform:none;position:relative}
   html body .lap .base,html body .lap .lid::before{display:none}
-  html body .lap .lid{padding:7px;border-radius:24px;box-shadow:none}
-  html body .dsk,html body .dk{display:block;min-height:0;border-radius:18px;font-size:14px}
-  .dsk aside,.dk aside{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px}
-  html body .dsk aside b,html body .dk aside b{margin:0;font-size:16px}
+  html body .lap .lid{aspect-ratio:9/19.3;border-radius:52px;padding:13px;background:#000;box-shadow:inset 0 0 0 1px #48494c,inset 0 0 0 6px #727377,inset 0 0 0 7px #38393b}
+  html body .lap::before{content:"";position:absolute;left:-3px;top:20.5%;width:4px;height:25.5%;border-radius:2px 0 0 2px;background:linear-gradient(#5a5b5e 0 18.6%,transparent 18.6% 32.6%,#5a5b5e 32.6% 62.3%,transparent 62.3% 70.2%,#5a5b5e 70.2%)}
+  html body .lap::after{content:"";position:absolute;right:-3px;top:31%;width:4px;height:12%;border-radius:0 2px 2px 0;background:#5a5b5e}
+  html body .dsk,html body .dk{display:block;height:100%;min-height:0;border-radius:39px;font-size:12.5px;line-height:1.35}
+  .dsk aside,.dk aside{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:44px 16px 10px;position:relative}
+  .dsk aside::before,.dk aside::before{content:"9:41";position:absolute;left:24px;top:15px;font-weight:600;font-size:12px}
+  .dsk aside::after,.dk aside::after{content:"5G ▮";position:absolute;right:22px;top:15px;font-weight:600;font-size:12px}
+  html body .dsk aside b,html body .dk aside b{margin:0;font-size:14.5px;white-space:nowrap}
   html body .dsk aside span,html body .dk aside span{display:none}
-  html body .dsk aside span.on,html body .dk aside span.on{display:block;margin:0;padding:7px 13px;font-size:13px}
-  html body .dsk main,html body .dk main{padding:18px 14px 16px}
-  .dsk main>div:first-child,.dk main>div:first-child{font-size:24px!important;line-height:1.15;margin-bottom:4px}
-  .dsk main>div[style*="repeat(4"],.dk main>div[style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
-  .dsk small,.dk small{font-size:12.5px}
+  html body .dsk aside span.on,html body .dk aside span.on{display:block;margin:0;padding:5px 11px;font-size:11.5px;white-space:nowrap}
+  html body .dsk main,html body .dk main{padding:14px 13px}
+  .dsk main>div:first-child,.dk main>div:first-child{font-size:20px!important;line-height:1.12;margin-bottom:3px}
+  .dsk main>div:nth-child(2),.dk main>div:nth-child(2){font-size:11.5px!important;line-height:1.3}
+  .dsk main>div[style*="repeat(4"],.dk main>div[style*="repeat(4"]{grid-template-columns:1fr 1fr!important;gap:6px!important;margin:10px 0 8px!important}
+  .dsk main>div[style*="repeat(4"]>div,.dk main>div[style*="repeat(4"]>div{padding:8px 11px!important;border-radius:15px!important}
+  .dsk main>div[style*="repeat(4"]>div div,.dk main>div[style*="repeat(4"]>div div{font-size:20px!important;line-height:1.2}
+  .dsk small,.dk small{font-size:11px;white-space:nowrap}
+  .dsk main>div small{white-space:normal}
   .dsk table,.dsk tbody,.dk table,.dk tbody{display:block}
-  .dsk tr:has(th){display:none}
-  .dsk tr,.dk tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border-radius:16px;padding:13px 14px;margin-top:8px}
+  html body .dsk tr:has(th),.dsk tr:nth-child(n+5),.dk tr:nth-child(n+5){display:none!important}
+  .dsk tr,.dk tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;background:#fff;border-radius:15px;padding:9px 12px;margin-top:6px}
   .dsk tr td,.dk tr td{display:block;padding:0!important;background:none!important;border-radius:0!important}
-  .dsk tr td:first-child,.dk tr td:first-child{flex:1 1 100%;font-size:15px}
-  .dsk .dots{margin:0}
+  .dsk tr td:first-child,.dk tr td:first-child{flex:1 1 100%;font-size:13px}
+  .dsk .tag,.dk .chip{font-size:11px;padding:3px 9px}
+  .dsk .dots{margin:0;gap:3px}.dsk .dots i{width:12px;height:5px}
   #gridpath .dsk td:nth-child(3)::after{content:" MW"}
   #gridpath .dsk td:nth-child(6)::after{content:" at risk"}
+  .dk tr td:nth-child(4){display:none}
 
-  html body .mon{width:100%;transform:none}
-  .mon .stand,.mon .foot,.mon .app .rail{display:none}
-  .mon .scrn{padding:7px;border-radius:24px;box-shadow:none}
-  .mon .app{display:block;min-height:0;border-radius:18px;font-size:14px}
-  .mon .app .canvas{padding:26px 10px 26px 24px}
-  .mon .frm{width:min(250px,100%)}
-  .mon .frm .t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* Curbcut's monitor becomes its own iPhone screen */
+  html body .mon{width:auto;transform:none;display:flex;justify-content:center;margin:0!important}
+  .mon .scrn,.mon .stand,.mon .foot{display:none}
+  html body .mobi{display:block}
   .dt{display:none}
-  .mon .app .panel{border-left:0;padding:18px 14px}
-  .mon .issue small{font-size:13px}
-  .mon .fix{font-size:13px;padding:7px 13px}
+}
+/* smallest iPhones: fewer rows, so nothing is cut off */
+@media(max-width:374px){
+  html body .dsk tr:nth-child(n+4),html body .dk tr:nth-child(n+4){display:none!important}
+  .dsk main>div:nth-child(2){display:none}
+  .dsk main .btn{font-size:11px;white-space:nowrap;padding:7px 11px!important}
+  .dk aside{padding-left:13px;padding-right:11px}html body .dk aside b{font-size:13px}
+  .mobi .pv{margin:10px 0;padding:14px 18px}.mobi .im{height:48px}.mobi .im span{top:12px}.mobi .is{padding:7px 5px}
 }
